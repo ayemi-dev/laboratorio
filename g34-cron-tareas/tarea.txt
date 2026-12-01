@@ -1,0 +1,1 @@
+0 2 * * * cd; tar -czf copia.tgz mi-pagina

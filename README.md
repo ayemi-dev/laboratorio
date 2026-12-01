@@ -73,6 +73,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`g29-git-reflog/`](g29-git-reflog/) | Git: recupera una rama que borraste | G · Herramientas de desarrollador |
 | [`g31-git-hooks/`](g31-git-hooks/) | Git: un gancho que frena tus claves antes del commit | G · Herramientas de desarrollador |
 | [`g33-terminal-alias/`](g33-terminal-alias/) | La terminal, nivel 8: tus propios comandos con alias y funciones | G · Herramientas de desarrollador |
+| [`g34-cron-tareas/`](g34-cron-tareas/) | La terminal, nivel 9: un respaldo que se hace solo cada noche | G · Herramientas de desarrollador |
 | [`h1-stack-node/`](h1-stack-node/) | Qué es un stack: el stack de Node.js | H · Desarrollo web |
 | [`h2-react/`](h2-react/) | Qué es React: componentes, JSX, props y estado en 1 minuto | H · Desarrollo web |
 | [`h3-sqlite/`](h3-sqlite/) | SQLite: la base de datos que es un solo archivo. Crear, insertar y consultar con Node | H · Desarrollo web |
