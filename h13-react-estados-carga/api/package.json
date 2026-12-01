@@ -1,0 +1,12 @@
+{
+  "name": "h13-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js",
+    "vacia": "node servidor.js --vacia"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
