@@ -71,6 +71,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`g27-git-bisect/`](g27-git-bisect/) | Git: encuentra el commit que rompió todo | G · Herramientas de desarrollador |
 | [`g28-docker-volumenes/`](g28-docker-volumenes/) | Tus datos sobreviven al contenedor: volúmenes de Docker | G · Herramientas de desarrollador |
 | [`g29-git-reflog/`](g29-git-reflog/) | Git: recupera una rama que borraste | G · Herramientas de desarrollador |
+| [`g30-git-worktree/`](g30-git-worktree/) | git worktree: dos ramas a la vez, sin stash | G · Herramientas de desarrollador |
 | [`g31-git-hooks/`](g31-git-hooks/) | Git: un gancho que frena tus claves antes del commit | G · Herramientas de desarrollador |
 | [`g33-terminal-alias/`](g33-terminal-alias/) | La terminal, nivel 8: tus propios comandos con alias y funciones | G · Herramientas de desarrollador |
 | [`g34-cron-tareas/`](g34-cron-tareas/) | La terminal, nivel 9: un respaldo que se hace solo cada noche | G · Herramientas de desarrollador |

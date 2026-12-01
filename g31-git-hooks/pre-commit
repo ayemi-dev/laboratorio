@@ -1,0 +1,3 @@
+#!/bin/sh
+# frena el commit si hay una clave
+gitleaks git --pre-commit --staged -v
