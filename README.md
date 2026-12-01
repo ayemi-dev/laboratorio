@@ -71,6 +71,8 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`g27-git-bisect/`](g27-git-bisect/) | Git: encuentra el commit que rompió todo | G · Herramientas de desarrollador |
 | [`g28-docker-volumenes/`](g28-docker-volumenes/) | Tus datos sobreviven al contenedor: volúmenes de Docker | G · Herramientas de desarrollador |
 | [`g29-git-reflog/`](g29-git-reflog/) | Git: recupera una rama que borraste | G · Herramientas de desarrollador |
+| [`g31-git-hooks/`](g31-git-hooks/) | Git: un gancho que frena tus claves antes del commit | G · Herramientas de desarrollador |
+| [`g33-terminal-alias/`](g33-terminal-alias/) | La terminal, nivel 8: tus propios comandos con alias y funciones | G · Herramientas de desarrollador |
 | [`h1-stack-node/`](h1-stack-node/) | Qué es un stack: el stack de Node.js | H · Desarrollo web |
 | [`h2-react/`](h2-react/) | Qué es React: componentes, JSX, props y estado en 1 minuto | H · Desarrollo web |
 | [`h3-sqlite/`](h3-sqlite/) | SQLite: la base de datos que es un solo archivo. Crear, insertar y consultar con Node | H · Desarrollo web |
@@ -81,6 +83,9 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`h8-react-con-tu-api/`](h8-react-con-tu-api/) | Conecta tu React a tu propia API | H · Desarrollo web |
 | [`h9-api-node-test/`](h9-api-node-test/) | Prueba tu API de Node sin instalar nada con node:test | H · Desarrollo web |
 | [`h10-sqlite-fts5/`](h10-sqlite-fts5/) | Busca texto al instante en SQLite con FTS5 | H · Desarrollo web |
+| [`h11-react-busqueda-en-vivo/`](h11-react-busqueda-en-vivo/) | Busca mientras escribes: React con FTS5 | H · Desarrollo web |
+| [`h12-sqlite-respaldo/`](h12-sqlite-respaldo/) | Respalda tu base SQLite y restáurala tras un borrado | H · Desarrollo web |
+| [`h13-react-estados-carga/`](h13-react-estados-carga/) | Carga, error y vacío bien hechos en React | H · Desarrollo web |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
 | [`p2-citas-por-whatsapp/`](p2-citas-por-whatsapp/) | Citas por WhatsApp que se cruzan: agenda en línea, confirmación y recordatorio (maqueta) | P · Casos |
 | [`p3-inventario-tienda/`](p3-inventario-tienda/) | El inventario de tu tienda nunca cuadra: entradas y salidas, existencia al día y alerta de mínimo (maqueta) | P · Casos |
