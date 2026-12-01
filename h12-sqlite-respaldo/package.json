@@ -1,0 +1,9 @@
+{
+  "name": "h12-sqlite-respaldo",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning crear.js",
+    "contar": "node --disable-warning=ExperimentalWarning contar.js"
+  }
+}
