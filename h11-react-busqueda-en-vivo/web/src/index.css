@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; background: #0E1217;
+       color: #E2E8F0; margin: 0; padding: 40px; font-size: 31px; }
+h1 { color: #0BC5EA; font-size: 61px; margin: 0 0 32px; }
+input { font: inherit; width: 100%; box-sizing: border-box;
+        background: #1A1D21; color: #E2E8F0; border: 2px solid #0BC5EA;
+        border-radius: 12px; padding: 20px 24px; }
+input::placeholder { color: #7A8391; }
+p { color: #949CA8; }
+ul { padding: 0; }
+li { background: #1A1D21; margin: 16px 0; padding: 24px 28px;
+     border-radius: 12px; list-style: none; }
