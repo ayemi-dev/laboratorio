@@ -42,6 +42,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`f11-mqtt-python-csv/`](f11-mqtt-python-csv/) | Recibe los datos de tu ESP32 en Python y guárdalos en un CSV | F · Microcontroladores |
 | [`c-termometro-oled/`](c-termometro-oled/) | Un termómetro con ESP32, DHT22 y pantalla OLED, simulado en Wokwi | F · Microcontroladores |
 | [`f12-termometro-oled/`](f12-termometro-oled/) | Tu OLED ahora es un termómetro: ESP32, DHT22 y Wokwi | F · Microcontroladores |
+| [`f13-micropython-esp32/`](f13-micropython-esp32/) | ¿Tu primera placa en Python o en C++? Un ESP32 con MicroPython en Wokwi | F · Microcontroladores |
 | [`g1-vscode/`](g1-vscode/) | VS Code: gratis, de código abierto y tres atajos | G · Herramientas de desarrollador |
 | [`g2-git-github/`](g2-git-github/) | Git y GitHub: qué hace cada comando | G · Herramientas de desarrollador |
 | [`g3-ramas-pull-request/`](g3-ramas-pull-request/) | Ramas, merge y pull requests: prueba ideas sin romper tu proyecto | G · Herramientas de desarrollador |
