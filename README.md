@@ -90,6 +90,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`h11-react-busqueda-en-vivo/`](h11-react-busqueda-en-vivo/) | Busca mientras escribes: React con FTS5 | H · Desarrollo web |
 | [`h12-sqlite-respaldo/`](h12-sqlite-respaldo/) | Respalda tu base SQLite y restáurala tras un borrado | H · Desarrollo web |
 | [`h13-react-estados-carga/`](h13-react-estados-carga/) | Carga, error y vacío bien hechos en React | H · Desarrollo web |
+| [`w2-tailwind-css/`](w2-tailwind-css/) | La misma tarjeta, ahora con Tailwind CSS | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
 | [`p2-citas-por-whatsapp/`](p2-citas-por-whatsapp/) | Citas por WhatsApp que se cruzan: agenda en línea, confirmación y recordatorio (maqueta) | P · Casos |
 | [`p3-inventario-tienda/`](p3-inventario-tienda/) | El inventario de tu tienda nunca cuadra: entradas y salidas, existencia al día y alerta de mínimo (maqueta) | P · Casos |
