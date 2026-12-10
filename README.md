@@ -43,6 +43,9 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`c-termometro-oled/`](c-termometro-oled/) | Un termómetro con ESP32, DHT22 y pantalla OLED, simulado en Wokwi | F · Microcontroladores |
 | [`f12-termometro-oled/`](f12-termometro-oled/) | Tu OLED ahora es un termómetro: ESP32, DHT22 y Wokwi | F · Microcontroladores |
 | [`f13-micropython-esp32/`](f13-micropython-esp32/) | ¿Tu primera placa en Python o en C++? Un ESP32 con MicroPython en Wokwi | F · Microcontroladores |
+| [`f14-neopixel-arcoiris/`](f14-neopixel-arcoiris/) | Un arcoíris que corre en una tira de LEDs: ESP32 con MicroPython en Wokwi | F · Microcontroladores |
+| [`f15-servo-micropython/`](f15-servo-micropython/) | Un servo que sigue a la perilla: ESP32 con MicroPython en Wokwi | F · Microcontroladores |
+| [`f16-distancia-ultrasonico/`](f16-distancia-ultrasonico/) | Un sensor de estacionamiento: HC-SR04, ESP32 y MicroPython en Wokwi | F · Microcontroladores |
 | [`g1-vscode/`](g1-vscode/) | VS Code: gratis, de código abierto y tres atajos | G · Herramientas de desarrollador |
 | [`g2-git-github/`](g2-git-github/) | Git y GitHub: qué hace cada comando | G · Herramientas de desarrollador |
 | [`g3-ramas-pull-request/`](g3-ramas-pull-request/) | Ramas, merge y pull requests: prueba ideas sin romper tu proyecto | G · Herramientas de desarrollador |
@@ -78,6 +81,8 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`g33-terminal-alias/`](g33-terminal-alias/) | La terminal, nivel 8: tus propios comandos con alias y funciones | G · Herramientas de desarrollador |
 | [`g34-cron-tareas/`](g34-cron-tareas/) | La terminal, nivel 9: un respaldo que se hace solo cada noche | G · Herramientas de desarrollador |
 | [`g36-git-log-grafo/`](g36-git-log-grafo/) | Tu historial de Git como mapa de metro | G · Herramientas de desarrollador |
+| [`g37-fzf-buscador/`](g37-fzf-buscador/) | La terminal, nivel 10: fzf encuentra cualquier archivo con cinco letras | G · Herramientas de desarrollador |
+| [`g38-curl-clima/`](g38-curl-clima/) | La terminal, nivel 11: curl te dibuja el clima | G · Herramientas de desarrollador |
 | [`h1-stack-node/`](h1-stack-node/) | Qué es un stack: el stack de Node.js | H · Desarrollo web |
 | [`h2-react/`](h2-react/) | Qué es React: componentes, JSX, props y estado en 1 minuto | H · Desarrollo web |
 | [`h3-sqlite/`](h3-sqlite/) | SQLite: la base de datos que es un solo archivo. Crear, insertar y consultar con Node | H · Desarrollo web |
@@ -91,7 +96,10 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`h11-react-busqueda-en-vivo/`](h11-react-busqueda-en-vivo/) | Busca mientras escribes: React con FTS5 | H · Desarrollo web |
 | [`h12-sqlite-respaldo/`](h12-sqlite-respaldo/) | Respalda tu base SQLite y restáurala tras un borrado | H · Desarrollo web |
 | [`h13-react-estados-carga/`](h13-react-estados-carga/) | Carga, error y vacío bien hechos en React | H · Desarrollo web |
+| [`w1-tres-pilares-web/`](w1-tres-pilares-web/) | HTML, CSS y JavaScript: los tres pilares de la web | W · Web desde cero |
 | [`w2-tailwind-css/`](w2-tailwind-css/) | La misma tarjeta, ahora con Tailwind CSS | W · Web desde cero |
+| [`w4-flex-vs-grid/`](w4-flex-vs-grid/) | Flexbox o Grid: ¿cuál se rompe? | W · Web desde cero |
+| [`w5-animacion-css/`](w5-animacion-css/) | El botón que late, solo con CSS | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
 | [`p2-citas-por-whatsapp/`](p2-citas-por-whatsapp/) | Citas por WhatsApp que se cruzan: agenda en línea, confirmación y recordatorio (maqueta) | P · Casos |
 | [`p3-inventario-tienda/`](p3-inventario-tienda/) | El inventario de tu tienda nunca cuadra: entradas y salidas, existencia al día y alerta de mínimo (maqueta) | P · Casos |

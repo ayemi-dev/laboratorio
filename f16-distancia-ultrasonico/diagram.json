@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "author": "Ayemi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "env": "micropython-20260406-v1.28.0"
+      }
+    },
+    {
+      "id": "sensor",
+      "type": "wokwi-hc-sr04",
+      "top": -145,
+      "left": -20,
+      "attrs": {
+        "distance": "40"
+      }
+    },
+    {
+      "id": "r1",
+      "type": "wokwi-resistor",
+      "top": 120,
+      "left": -75,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "rojo",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": -90,
+      "attrs": {
+        "color": "red"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "sensor:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "sensor:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sensor:TRIG", "esp:5", "blue", [ "v0" ] ],
+    [ "sensor:ECHO", "esp:18", "green", [ "v0" ] ],
+    [ "esp:26", "r1:1", "orange", [ "v0" ] ],
+    [ "r1:2", "rojo:A", "orange", [ "v0" ] ],
+    [ "rojo:C", "esp:GND.2", "black", [ "v0" ] ]
+  ]
+}
