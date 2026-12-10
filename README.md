@@ -96,6 +96,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`h11-react-busqueda-en-vivo/`](h11-react-busqueda-en-vivo/) | Busca mientras escribes: React con FTS5 | H · Desarrollo web |
 | [`h12-sqlite-respaldo/`](h12-sqlite-respaldo/) | Respalda tu base SQLite y restáurala tras un borrado | H · Desarrollo web |
 | [`h13-react-estados-carga/`](h13-react-estados-carga/) | Carga, error y vacío bien hechos en React | H · Desarrollo web |
+| [`h14-localstorage-memoria/`](h14-localstorage-memoria/) | El «Me gusta» que no vuelve a 0: localStorage en tres líneas | H · Desarrollo web |
 | [`w1-tres-pilares-web/`](w1-tres-pilares-web/) | HTML, CSS y JavaScript: los tres pilares de la web | W · Web desde cero |
 | [`w2-tailwind-css/`](w2-tailwind-css/) | La misma tarjeta, ahora con Tailwind CSS | W · Web desde cero |
 | [`w3-modo-oscuro/`](w3-modo-oscuro/) | La misma tarjeta, ahora con modo oscuro | W · Web desde cero |

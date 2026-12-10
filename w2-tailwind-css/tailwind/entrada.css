@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-grafito: #0e1217;
+  --color-cian: #0bc5ea;
+  --color-cian-claro: #4dd8f2;
+}
