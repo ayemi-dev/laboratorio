@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  padding: 16px;
+  background: #F4F7FA;
+  color: #0E1217;
+  font-family: system-ui, sans-serif;
+}
+h2, p {
+  margin: 0 0 12px;
+}
+.tarjeta {
+  padding: 20px;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 99px;
+  background: #0BC5EA;
+  font: inherit;
+}

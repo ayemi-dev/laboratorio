@@ -98,6 +98,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`h13-react-estados-carga/`](h13-react-estados-carga/) | Carga, error y vacío bien hechos en React | H · Desarrollo web |
 | [`w1-tres-pilares-web/`](w1-tres-pilares-web/) | HTML, CSS y JavaScript: los tres pilares de la web | W · Web desde cero |
 | [`w2-tailwind-css/`](w2-tailwind-css/) | La misma tarjeta, ahora con Tailwind CSS | W · Web desde cero |
+| [`w3-modo-oscuro/`](w3-modo-oscuro/) | La misma tarjeta, ahora con modo oscuro | W · Web desde cero |
 | [`w4-flex-vs-grid/`](w4-flex-vs-grid/) | Flexbox o Grid: ¿cuál se rompe? | W · Web desde cero |
 | [`w5-animacion-css/`](w5-animacion-css/) | El botón que late, solo con CSS | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
