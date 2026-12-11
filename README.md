@@ -12,6 +12,8 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`a14-colab-gratis/`](a14-colab-gratis/) | Colab gratis: lo que te da y cómo comprobarlo | A · Gratis y oficial |
 | [`a15-colab-yolo/`](a15-colab-yolo/) | YOLO en Google Colab: qué es y cómo se usa | A · Gratis y oficial |
 | [`a16-tunnel-dominio/`](a16-tunnel-dominio/) | Cloudflare Tunnel con tu propio dominio y sin abrir puertos | A · Gratis y oficial |
+| [`a17-nano-banana-3/`](a17-nano-banana-3/) | Nano Banana 3: editar una imagen por partes | A · Gratis y oficial |
+| [`a18-rana-tech4studio/`](a18-rana-tech4studio/) | Una rana gigante en un concierto real, con Nano Banana 3 | A · Gratis y oficial |
 | [`c1-idea-requisitos/`](c1-idea-requisitos/) | De la idea a los requisitos con IA | C · Web moderna |
 | [`c2-requisitos-maqueta/`](c2-requisitos-maqueta/) | De los requisitos a la maqueta con IA | C · Web moderna |
 | [`c3-react-vite-tailwind/`](c3-react-vite-tailwind/) | De la maqueta a React, Vite y Tailwind en 1 minuto | C · Web moderna |
@@ -106,6 +108,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`p2-citas-por-whatsapp/`](p2-citas-por-whatsapp/) | Citas por WhatsApp que se cruzan: agenda en línea, confirmación y recordatorio (maqueta) | P · Casos |
 | [`p3-inventario-tienda/`](p3-inventario-tienda/) | El inventario de tu tienda nunca cuadra: entradas y salidas, existencia al día y alerta de mínimo (maqueta) | P · Casos |
 | [`x1-gracias-100-instagram/`](x1-gracias-100-instagram/) | Gracias: la guía de todo el Laboratorio | Pieza suelta |
+| [`b1-pcb-planchado/`](b1-pcb-planchado/) | ¿Cuál de las dos sobrevive al planchado? Tu PCB por planchado, a la primera | B · PCB |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
 
