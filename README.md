@@ -109,6 +109,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`p3-inventario-tienda/`](p3-inventario-tienda/) | El inventario de tu tienda nunca cuadra: entradas y salidas, existencia al día y alerta de mínimo (maqueta) | P · Casos |
 | [`x1-gracias-100-instagram/`](x1-gracias-100-instagram/) | Gracias: la guía de todo el Laboratorio | Pieza suelta |
 | [`b1-pcb-planchado/`](b1-pcb-planchado/) | ¿Cuál de las dos sobrevive al planchado? Tu PCB por planchado, a la primera | B · PCB |
+| [`r1-caso-ball-and-plate/`](r1-caso-ball-and-plate/) | Nos pidieron este proyecto en 3 días y dijimos que NO | R · Casos reales |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
 
