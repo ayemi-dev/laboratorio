@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  padding: 16px;
+  background: #1a1d21;
+  color: #e2e8f0;
+  font-family: system-ui, sans-serif;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 31px;
+}
+
+section {
+  gap: 16px;
+  margin: 0 0 24px;
+}
+
+.tarjeta {
+  height: 56px;
+  border-radius: 12px;
+  background: #24282e;
+  color: #0bc5ea;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 56px;
+  text-align: center;
+}
+
+/* Flexbox */
+.galeria-flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.galeria-flex .tarjeta {
+  flex: 1 1 112px;
+}
+
+/* Grid */
+.galeria-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(112px, 1fr));
+}
