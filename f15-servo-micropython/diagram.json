@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "Ayemi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "env": "micropython-20260406-v1.28.0"
+      }
+    },
+    {
+      "id": "perilla",
+      "type": "wokwi-potentiometer",
+      "top": -140,
+      "left": 160,
+      "attrs": {
+        "value": "0"
+      }
+    },
+    {
+      "id": "servo",
+      "type": "wokwi-servo",
+      "top": -160,
+      "left": -60,
+      "attrs": {
+        "horn": "single"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "perilla:SIG", "esp:34", "green", [ "v0" ] ],
+    [ "perilla:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "perilla:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "servo:PWM", "esp:18", "orange", [ "v0" ] ],
+    [ "servo:V+", "esp:5V", "red", [ "v0" ] ],
+    [ "servo:GND", "esp:GND.2", "black", [ "v0" ] ]
+  ]
+}
