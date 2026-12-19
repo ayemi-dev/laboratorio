@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  background: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  line-height: 1.5;
+}
+
+.tarjeta {
+  box-sizing: border-box;
+  max-width: 20rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #0e1217;
+}
+
+.tarjeta h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+
+.tarjeta p {
+  margin: 0.5rem 0 0;
+}
+
+.tarjeta button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 0 solid;
+  border-radius: 0.75rem;
+  background: #0bc5ea;
+  color: #0e1217;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tarjeta button:hover {
+  background: #4dd8f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0e1217;
+  }
+
+  .tarjeta {
+    background: #1a1d21;
+    color: #e2e8f0;
+  }
+}
+
+/* W6: el escenario, dos manchas de color que pasan detrás */
+body {
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  animation: flotar 4s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: 6rem;
+  left: 0.5rem;
+  background: #3b4fe3;
+}
+
+body::after {
+  top: 0.5rem;
+  left: 15rem;
+  background: #22c79b;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes flotar {
+  to { transform: translateX(8rem); }
+}
+
+/* W6: la tarjeta de vidrio, en 4 líneas */
+.tarjeta {
+  background: rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 8px 24px rgb(14 18 23 / 0.2);
+}
+
+/* En modo oscuro, el vidrio es oscuro para que el texto claro se lea */
+@media (prefers-color-scheme: dark) {
+  .tarjeta {
+    background: rgb(26 29 33 / 0.6);
+    border-color: rgb(255 255 255 / 0.15);
+  }
+}
+
+/* Quien pide menos movimiento ve el fondo quieto */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
