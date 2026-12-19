@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "author": "Ayemi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "env": "micropython-20260406-v1.28.0"
+      }
+    },
+    {
+      "id": "sin",
+      "type": "wokwi-tm1637-7segment",
+      "top": -115,
+      "left": -95,
+      "attrs": {
+        "type": "dp"
+      }
+    },
+    {
+      "id": "con",
+      "type": "wokwi-tm1637-7segment",
+      "top": -115,
+      "left": 200,
+      "attrs": {
+        "type": "dp"
+      }
+    },
+    {
+      "id": "boton",
+      "type": "wokwi-pushbutton",
+      "top": 190,
+      "left": 190,
+      "attrs": {
+        "color": "red"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "sin:CLK",
+      "esp:13",
+      "green",
+      [
+        "h10",
+        "v100"
+      ]
+    ],
+    [
+      "sin:DIO",
+      "esp:14",
+      "green",
+      [
+        "h18",
+        "v108"
+      ]
+    ],
+    [
+      "sin:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h26",
+        "v116"
+      ]
+    ],
+    [
+      "sin:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h34",
+        "v124"
+      ]
+    ],
+    [
+      "con:CLK",
+      "esp:23",
+      "blue",
+      [
+        "h10",
+        "v100"
+      ]
+    ],
+    [
+      "con:DIO",
+      "esp:22",
+      "blue",
+      [
+        "h18",
+        "v108"
+      ]
+    ],
+    [
+      "con:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h26",
+        "v116"
+      ]
+    ],
+    [
+      "con:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h34",
+        "v124"
+      ]
+    ],
+    [
+      "boton:1.l",
+      "esp:4",
+      "orange",
+      []
+    ],
+    [
+      "boton:2.l",
+      "esp:GND.3",
+      "black",
+      []
+    ]
+  ]
+}
