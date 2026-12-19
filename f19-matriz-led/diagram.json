@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Ayemi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "env": "micropython-20260406-v1.28.0"
+      }
+    },
+    {
+      "id": "matriz",
+      "type": "wokwi-max7219-matrix",
+      "top": 183,
+      "left": -175,
+      "attrs": {
+        "chain": "1",
+        "layout": "fc16"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "matriz:V+", "esp:5V", "red", [ "v0" ] ],
+    [ "matriz:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "matriz:DIN", "esp:23", "green", [ "v0" ] ],
+    [ "matriz:CS", "esp:5", "orange", [ "v0" ] ],
+    [ "matriz:CLK", "esp:18", "blue", [ "v0" ] ]
+  ]
+}
