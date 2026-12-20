@@ -92,6 +92,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`g38-curl-clima/`](g38-curl-clima/) | La terminal, nivel 11: curl te dibuja el clima | G · Herramientas de desarrollador |
 | [`g39-find-xargs/`](g39-find-xargs/) | La terminal, nivel 12: find y xargs borran los .log gigantes de un golpe | G · Herramientas de desarrollador |
 | [`g41-grep-regex/`](g41-grep-regex/) | La terminal, nivel 14: grep y una expresión regular, todos los correos en una línea | G · Herramientas de desarrollador |
+| [`x3-git-push-force-pov/`](x3-git-push-force-pov/) | POV: hiciste git push --force a main un viernes | G · Herramientas de desarrollador |
 | [`h1-stack-node/`](h1-stack-node/) | Qué es un stack: el stack de Node.js | H · Desarrollo web |
 | [`h2-react/`](h2-react/) | Qué es React: componentes, JSX, props y estado en 1 minuto | H · Desarrollo web |
 | [`h3-sqlite/`](h3-sqlite/) | SQLite: la base de datos que es un solo archivo. Crear, insertar y consultar con Node | H · Desarrollo web |
@@ -123,6 +124,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`b2-pcb-perforado/`](b2-pcb-perforado/) | Misma broca, misma placa: ¿por qué una se rompió? Perfora tu PCB sin arrancar los pads | B · PCB |
 | [`r1-caso-ball-and-plate/`](r1-caso-ball-and-plate/) | Nos pidieron este proyecto en 3 días y dijimos que NO | R · Casos reales |
 | [`b3-soldadura-fria/`](b3-soldadura-fria/) | Solo una está bien: soldadura buena contra soldadura fría | B · PCB |
+| [`x5-css-de-feo-a-bonito/`](x5-css-de-feo-a-bonito/) | De esto… a esto. Solo CSS: una tarjeta de perfil en 41 líneas | W · Web desde cero |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
 
