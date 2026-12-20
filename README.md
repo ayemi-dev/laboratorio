@@ -112,6 +112,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`w4-flex-vs-grid/`](w4-flex-vs-grid/) | Flexbox o Grid: ¿cuál se rompe? | W · Web desde cero |
 | [`w5-animacion-css/`](w5-animacion-css/) | El botón que late, solo con CSS | W · Web desde cero |
 | [`w6-efecto-vidrio/`](w6-efecto-vidrio/) | La tarjeta de vidrio, solo con CSS | W · Web desde cero |
+| [`x7-que-pasa-url-pizarra/`](x7-que-pasa-url-pizarra/) | ¿Qué pasa cuando escribes una dirección web? | W · Web desde cero |
 | [`x1-herramientas-web-gratis/`](x1-herramientas-web-gratis/) | 5 herramientas gratis para hacer tu web | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
 | [`p2-citas-por-whatsapp/`](p2-citas-por-whatsapp/) | Citas por WhatsApp que se cruzan: agenda en línea, confirmación y recordatorio (maqueta) | P · Casos |
