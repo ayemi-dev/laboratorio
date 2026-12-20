@@ -91,6 +91,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`g37-fzf-buscador/`](g37-fzf-buscador/) | La terminal, nivel 10: fzf encuentra cualquier archivo con cinco letras | G · Herramientas de desarrollador |
 | [`g38-curl-clima/`](g38-curl-clima/) | La terminal, nivel 11: curl te dibuja el clima | G · Herramientas de desarrollador |
 | [`g39-find-xargs/`](g39-find-xargs/) | La terminal, nivel 12: find y xargs borran los .log gigantes de un golpe | G · Herramientas de desarrollador |
+| [`g41-grep-regex/`](g41-grep-regex/) | La terminal, nivel 14: grep y una expresión regular, todos los correos en una línea | G · Herramientas de desarrollador |
 | [`h1-stack-node/`](h1-stack-node/) | Qué es un stack: el stack de Node.js | H · Desarrollo web |
 | [`h2-react/`](h2-react/) | Qué es React: componentes, JSX, props y estado en 1 minuto | H · Desarrollo web |
 | [`h3-sqlite/`](h3-sqlite/) | SQLite: la base de datos que es un solo archivo. Crear, insertar y consultar con Node | H · Desarrollo web |
@@ -111,10 +112,12 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`w4-flex-vs-grid/`](w4-flex-vs-grid/) | Flexbox o Grid: ¿cuál se rompe? | W · Web desde cero |
 | [`w5-animacion-css/`](w5-animacion-css/) | El botón que late, solo con CSS | W · Web desde cero |
 | [`w6-efecto-vidrio/`](w6-efecto-vidrio/) | La tarjeta de vidrio, solo con CSS | W · Web desde cero |
+| [`x1-herramientas-web-gratis/`](x1-herramientas-web-gratis/) | 5 herramientas gratis para hacer tu web | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
 | [`p2-citas-por-whatsapp/`](p2-citas-por-whatsapp/) | Citas por WhatsApp que se cruzan: agenda en línea, confirmación y recordatorio (maqueta) | P · Casos |
 | [`p3-inventario-tienda/`](p3-inventario-tienda/) | El inventario de tu tienda nunca cuadra: entradas y salidas, existencia al día y alerta de mínimo (maqueta) | P · Casos |
 | [`x1-gracias-100-instagram/`](x1-gracias-100-instagram/) | Gracias: la guía de todo el Laboratorio | Pieza suelta |
+| [`x2-hosting-gratis-tierlist/`](x2-hosting-gratis-tierlist/) | Hosting gratis: ¿cuál es el mejor? | Pieza suelta |
 | [`b1-pcb-planchado/`](b1-pcb-planchado/) | ¿Cuál de las dos sobrevive al planchado? Tu PCB por planchado, a la primera | B · PCB |
 | [`b2-pcb-perforado/`](b2-pcb-perforado/) | Misma broca, misma placa: ¿por qué una se rompió? Perfora tu PCB sin arrancar los pads | B · PCB |
 | [`r1-caso-ball-and-plate/`](r1-caso-ball-and-plate/) | Nos pidieron este proyecto en 3 días y dijimos que NO | R · Casos reales |
