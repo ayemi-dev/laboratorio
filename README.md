@@ -113,6 +113,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`w4-flex-vs-grid/`](w4-flex-vs-grid/) | Flexbox o Grid: ¿cuál se rompe? | W · Web desde cero |
 | [`w5-animacion-css/`](w5-animacion-css/) | El botón que late, solo con CSS | W · Web desde cero |
 | [`w6-efecto-vidrio/`](w6-efecto-vidrio/) | La tarjeta de vidrio, solo con CSS | W · Web desde cero |
+| [`x8-comandos-hacker-crt/`](x8-comandos-hacker-crt/) | 3 comandos que te hacen ver como hacker (y sí sirven) | G · Herramientas de desarrollador |
 | [`x7-que-pasa-url-pizarra/`](x7-que-pasa-url-pizarra/) | ¿Qué pasa cuando escribes una dirección web? | W · Web desde cero |
 | [`x1-herramientas-web-gratis/`](x1-herramientas-web-gratis/) | 5 herramientas gratis para hacer tu web | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
@@ -125,6 +126,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`r1-caso-ball-and-plate/`](r1-caso-ball-and-plate/) | Nos pidieron este proyecto en 3 días y dijimos que NO | R · Casos reales |
 | [`b3-soldadura-fria/`](b3-soldadura-fria/) | Solo una está bien: soldadura buena contra soldadura fría | B · PCB |
 | [`x5-css-de-feo-a-bonito/`](x5-css-de-feo-a-bonito/) | De esto… a esto. Solo CSS: una tarjeta de perfil en 41 líneas | W · Web desde cero |
+| [`x4-neopixel-3d/`](x4-neopixel-3d/) | Esto lo hacen 10 líneas: un arcoíris en 30 LEDs con MicroPython | F · Microcontroladores |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
 
