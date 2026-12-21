@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivia de racha: compruébalo en tu navegador</title>
+  <style>
+    /* Las cinco respuestas de la trivia, para comprobarlas tú.
+       Ábrelo con doble clic: no necesita internet ni programas. */
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0E1217;
+      color: #E2E8F0;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    section {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      padding: 20px 24px;
+      background: #1A1D21;
+      border: 1px solid #333941;
+      border-radius: 16px;
+    }
+    h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .medida {
+      font-family: ui-monospace, monospace;
+      color: #F5A524;
+      font-weight: bold;
+    }
+
+    /* 1. Un enlace: la etiqueta a con href */
+    a { color: #22CDEE; }
+
+    /* 2. color pinta el texto */
+    .texto-cian { color: #0BC5EA; }
+
+    /* 3. rem toma la letra de la raíz (la etiqueta html) */
+    .caja-rem {
+      width: 10rem;
+      height: 2rem;
+      background: #3B4FE3;
+    }
+
+    /* 4. ¿Qué selector gana? Las cuatro reglas apuntan al mismo párrafo */
+    * { color: #E2E8F0; }
+    p { color: #F0475E; }
+    .menu { color: #F5A524; }
+    #menu { color: #22C79B; }
+
+    /* 5. ¿Cuánto mide de ancho? */
+    .caja {
+      width: 100px;
+      padding: 10px;
+      border: 5px solid #0BC5EA;
+      background: #24282E;
+    }
+    .caja-borde {
+      box-sizing: border-box;
+      width: 100px;
+      padding: 10px;
+      border: 5px solid #22C79B;
+      background: #24282E;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="enlace">
+    <h2>1. ¿Qué etiqueta crea un enlace?</h2>
+    <a href="https://developer.mozilla.org/es/">Esto es un enlace</a>
+  </section>
+
+  <section id="color">
+    <h2>2. ¿Qué propiedad pinta el texto?</h2>
+    <span class="texto-cian">Este texto es cian por la propiedad color.</span>
+  </section>
+
+  <section id="rem">
+    <h2>3. ¿Qué unidad toma la letra de la raíz?</h2>
+    <div class="caja-rem" id="caja-rem-medida"></div>
+    <div>Letra de la raíz: <span class="medida" id="letra-raiz"></span></div>
+    <div>Ancho de 10rem: <span class="medida" id="ancho-rem"></span></div>
+  </section>
+
+  <section id="selector">
+    <h2>4. ¿Qué selector gana?</h2>
+    <p id="menu" class="menu">¿De qué color salgo?</p>
+    <div>Color final: <span class="medida" id="color-final"></span> (verde = ganó #menu)</div>
+  </section>
+
+  <section id="caja">
+    <h2>5. ¿Cuánto mide de ancho?</h2>
+    <div class="caja" id="caja-normal">width: 100px</div>
+    <div>Ancho en pantalla: <span class="medida" id="ancho-caja"></span></div>
+    <br>
+    <div class="caja-borde" id="caja-borde">border-box</div>
+    <div>Con box-sizing: border-box: <span class="medida" id="ancho-borde"></span></div>
+  </section>
+
+  <script>
+    // Medidas reales que calcula tu navegador (no están escritas a mano).
+    const ancho = (id) => document.getElementById(id).getBoundingClientRect().width + 'px';
+    document.getElementById('letra-raiz').textContent =
+      getComputedStyle(document.documentElement).fontSize;
+    document.getElementById('ancho-rem').textContent = ancho('caja-rem-medida');
+    document.getElementById('color-final').textContent =
+      getComputedStyle(document.getElementById('menu')).color;
+    document.getElementById('ancho-caja').textContent = ancho('caja-normal');
+    document.getElementById('ancho-borde').textContent = ancho('caja-borde');
+
+    // Con ?solo=caja (o enlace, color, rem, selector) se ve una sola sección.
+    const solo = new URLSearchParams(location.search).get('solo');
+    if (solo) {
+      document.querySelectorAll('section').forEach((s) => { s.hidden = s.id !== solo; });
+    }
+  </script>
+</body>
+</html>
