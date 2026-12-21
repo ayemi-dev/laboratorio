@@ -1,0 +1,221 @@
+{
+  "fps": 30,
+  "duracion": 33.0,
+  "escenas": [
+    {
+      "id": "gancho",
+      "inicio": 0.0,
+      "fin": 2.433333333333333,
+      "voz_inicio": 0.2,
+      "voz_duracion": 1.9
+    },
+    {
+      "id": "tira",
+      "inicio": 2.433333333333333,
+      "fin": 6.5,
+      "voz_inicio": 2.6333333333333333,
+      "voz_duracion": 3.52
+    },
+    {
+      "id": "codigo",
+      "inicio": 6.5,
+      "fin": 9.266666666666667,
+      "voz_inicio": 6.7,
+      "voz_duracion": 2.24
+    },
+    {
+      "id": "luz",
+      "inicio": 9.266666666666667,
+      "fin": 13.9,
+      "voz_inicio": 9.466666666666667,
+      "voz_duracion": 4.1
+    },
+    {
+      "id": "reloj",
+      "inicio": 13.9,
+      "fin": 17.5,
+      "voz_inicio": 14.1,
+      "voz_duracion": 3.08
+    },
+    {
+      "id": "write",
+      "inicio": 17.5,
+      "fin": 21.1,
+      "voz_inicio": 17.7,
+      "voz_duracion": 3.06
+    },
+    {
+      "id": "render",
+      "inicio": 21.1,
+      "fin": 24.1,
+      "voz_inicio": 21.3,
+      "voz_duracion": 2.48
+    },
+    {
+      "id": "palabra",
+      "inicio": 24.1,
+      "fin": 30.566666666666666,
+      "voz_inicio": 24.3,
+      "voz_duracion": 5.92
+    },
+    {
+      "id": "bucle",
+      "inicio": 30.566666666666666,
+      "fin": 33.0
+    }
+  ],
+  "cambios": [
+    {
+      "cuadro": 0,
+      "toma": "a",
+      "accion": "gancho",
+      "fin_cuadro": 45,
+      "inicio": 0.0,
+      "fin": 1.5
+    },
+    {
+      "cuadro": 45,
+      "toma": "a",
+      "accion": "foco",
+      "fin_cuadro": 73,
+      "inicio": 1.5,
+      "fin": 2.433333333333333
+    },
+    {
+      "cuadro": 73,
+      "toma": "b",
+      "accion": "macro",
+      "fin_cuadro": 134,
+      "inicio": 2.433333333333333,
+      "fin": 4.466666666666667
+    },
+    {
+      "cuadro": 134,
+      "toma": "c",
+      "accion": "pin",
+      "fin_cuadro": 195,
+      "inicio": 4.466666666666667,
+      "fin": 6.5
+    },
+    {
+      "cuadro": 195,
+      "toma": "a",
+      "accion": "diagonal",
+      "fin_cuadro": 245,
+      "inicio": 6.5,
+      "fin": 8.166666666666666
+    },
+    {
+      "cuadro": 245,
+      "toma": "a",
+      "accion": "contador",
+      "fin_cuadro": 278,
+      "inicio": 8.166666666666666,
+      "fin": 9.266666666666667
+    },
+    {
+      "cuadro": 278,
+      "toma": "a",
+      "accion": "ondas",
+      "fin_cuadro": 348,
+      "inicio": 9.266666666666667,
+      "fin": 11.6
+    },
+    {
+      "cuadro": 348,
+      "toma": "d",
+      "accion": "cenital",
+      "fin_cuadro": 417,
+      "inicio": 11.6,
+      "fin": 13.9
+    },
+    {
+      "cuadro": 417,
+      "toma": "b",
+      "accion": "reloj",
+      "fin_cuadro": 471,
+      "inicio": 13.9,
+      "fin": 15.7
+    },
+    {
+      "cuadro": 471,
+      "toma": "b",
+      "accion": "renglon9",
+      "fin_cuadro": 525,
+      "inicio": 15.7,
+      "fin": 17.5
+    },
+    {
+      "cuadro": 525,
+      "toma": "c",
+      "accion": "destello",
+      "fin_cuadro": 579,
+      "inicio": 17.5,
+      "fin": 19.3
+    },
+    {
+      "cuadro": 579,
+      "toma": "c",
+      "accion": "codigo completo",
+      "fin_cuadro": 633,
+      "inicio": 19.3,
+      "fin": 21.1
+    },
+    {
+      "cuadro": 633,
+      "toma": "e",
+      "accion": "unir",
+      "fin_cuadro": 678,
+      "inicio": 21.1,
+      "fin": 22.6
+    },
+    {
+      "cuadro": 678,
+      "toma": "e",
+      "accion": "etiquetas",
+      "fin_cuadro": 723,
+      "inicio": 22.6,
+      "fin": 24.1
+    },
+    {
+      "cuadro": 723,
+      "toma": "a",
+      "accion": "pregunta",
+      "fin_cuadro": 771,
+      "inicio": 24.1,
+      "fin": 25.7
+    },
+    {
+      "cuadro": 771,
+      "toma": "a",
+      "accion": "pregunta segunda linea",
+      "fin_cuadro": 818,
+      "inicio": 25.7,
+      "fin": 27.266666666666666
+    },
+    {
+      "cuadro": 818,
+      "toma": "a",
+      "accion": "RGB",
+      "fin_cuadro": 840,
+      "inicio": 27.266666666666666,
+      "fin": 28.0
+    },
+    {
+      "cuadro": 840,
+      "toma": "a",
+      "accion": "enlace",
+      "fin_cuadro": 917,
+      "inicio": 28.0,
+      "fin": 30.566666666666666
+    },
+    {
+      "cuadro": 917,
+      "toma": "a",
+      "accion": "bucle",
+      "fin_cuadro": 990,
+      "inicio": 30.566666666666666,
+      "fin": 33.0
+    }
+  ]
+}
