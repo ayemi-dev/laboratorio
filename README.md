@@ -53,6 +53,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`f18-rele-lampara/`](f18-rele-lampara/) | Un foco que prende con un relé: ESP32 y MicroPython en Wokwi | F · Microcontroladores |
 | [`f19-matriz-led/`](f19-matriz-led/) | Una matriz LED 8x8 con MAX7219: ESP32 y MicroPython en Wokwi | F · Microcontroladores |
 | [`f21-ldr-luz-noche/`](f21-ldr-luz-noche/) | Una luz de noche con fotorresistencia: ESP32 y MicroPython en Wokwi | F · Microcontroladores |
+| [`y1-arduino-o-esp32/`](y1-arduino-o-esp32/) | ¿Arduino o ESP32 para empezar? | F · Microcontroladores |
 | [`g1-vscode/`](g1-vscode/) | VS Code: gratis, de código abierto y tres atajos | G · Herramientas de desarrollador |
 | [`g2-git-github/`](g2-git-github/) | Git y GitHub: qué hace cada comando | G · Herramientas de desarrollador |
 | [`g3-ramas-pull-request/`](g3-ramas-pull-request/) | Ramas, merge y pull requests: prueba ideas sin romper tu proyecto | G · Herramientas de desarrollador |
@@ -127,9 +128,16 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`r1-caso-ball-and-plate/`](r1-caso-ball-and-plate/) | Nos pidieron este proyecto en 3 días y dijimos que NO | R · Casos reales |
 | [`b3-soldadura-fria/`](b3-soldadura-fria/) | Solo una está bien: soldadura buena contra soldadura fría | B · PCB |
 | [`x5-css-de-feo-a-bonito/`](x5-css-de-feo-a-bonito/) | De esto… a esto. Solo CSS: una tarjeta de perfil en 41 líneas | W · Web desde cero |
+| [`y2-trivia-racha-html/`](y2-trivia-racha-html/) | Trivia de HTML y CSS: ¿llegas a 5 de 5? | W · Web desde cero |
 | [`x4-neopixel-3d/`](x4-neopixel-3d/) | Esto lo hacen 10 líneas: un arcoíris en 30 LEDs con MicroPython | F · Microcontroladores |
+| [`y3-api-restaurante-papel/`](y3-api-restaurante-papel/) | ¿Qué es una API? Explicado con un restaurante | H · Desarrollo web |
+| [`y4-serpiente-30-segundos/`](y4-serpiente-30-segundos/) | Un juego de la serpiente en 78 líneas | W · Web desde cero |
+| [`y5-neopixel-efectos-luz/`](y5-neopixel-efectos-luz/) | Cinco efectos de luz para tu tira LED: arcoíris, persecución, respiración, fuego y meteorito | F · Microcontroladores |
+| [`y8-mitos-programar/`](y8-mitos-programar/) | 4 mentiras sobre programar (y una es verdad a medias) | Pieza suelta |
+| [`y9-receta-pagina-web/`](y9-receta-pagina-web/) | Receta: tu primera página web (HTML, CSS y JavaScript) | Pieza suelta |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
+| [`y6-bug-ariane-5/`](y6-bug-ariane-5/) | El número que hizo explotar un cohete: valida el rango antes de convertir | G · Herramientas de desarrollador |
 
 ## Licencias
 
@@ -148,3 +156,5 @@ git config core.hooksPath .githooks
 ```
 
 El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se suba ningún secreto, y `herramientas/revisar_nombres.py`, que bloquea los términos de una lista local que no se publica.
+| [`y7-git-modo-videojuego/`](y7-git-modo-videojuego/) | Git es un videojuego: commit, rama, merge, conflicto y push en un solo nivel | G · Herramientas de desarrollador |
+| [`y10-lenguajes-carrera/`](y10-lenguajes-carrera/) | ¿Quién gana? Lenguajes 2019 a 2025, en carrera | Pieza suelta |
