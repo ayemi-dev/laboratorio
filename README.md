@@ -114,6 +114,7 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`w5-animacion-css/`](w5-animacion-css/) | El botón que late, solo con CSS | W · Web desde cero |
 | [`w6-efecto-vidrio/`](w6-efecto-vidrio/) | La tarjeta de vidrio, solo con CSS | W · Web desde cero |
 | [`x8-comandos-hacker-crt/`](x8-comandos-hacker-crt/) | 3 comandos que te hacen ver como hacker (y sí sirven) | G · Herramientas de desarrollador |
+| [`x6-quiz-terminal/`](x6-quiz-terminal/) | Quiz de terminal: ¿qué hacen cd -, !! y Ctrl+R? | G · Herramientas de desarrollador |
 | [`x7-que-pasa-url-pizarra/`](x7-que-pasa-url-pizarra/) | ¿Qué pasa cuando escribes una dirección web? | W · Web desde cero |
 | [`x1-herramientas-web-gratis/`](x1-herramientas-web-gratis/) | 5 herramientas gratis para hacer tu web | W · Web desde cero |
 | [`p1-pedidos-en-whatsapp/`](p1-pedidos-en-whatsapp/) | Pedidos por WhatsApp sin libreta: catálogo, tablero y resumen del día (maqueta) | P · Casos |
