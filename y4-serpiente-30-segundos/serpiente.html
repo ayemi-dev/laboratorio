@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Serpiente</title>
+<body style="margin:0;background:#0A0D10">
+<canvas width="400" height="400"></canvas>
+<script>
+// 1. Tablero: 20 x 20 celdas de 20 px
+const c = document.querySelector('canvas');
+const g = c.getContext('2d');
+const N = 20, T = 20, capas = [];
+const pintar = () => capas.forEach(f => f());
+function capa(f) { capas.push(f); pintar(); }
+const celda = (p, color, lado = T) => {
+  g.fillStyle = color;
+  g.fillRect(p.x * T, p.y * T, lado, lado);
+};
+capa(() => {
+  for (let x = 0; x < N; x++)
+    for (let y = 0; y < N; y++)
+      celda({ x, y }, (x + y) % 2 ? '#14181D'
+        : '#1A1D21');
+});
+// 2. Serpiente: una lista de celdas
+let serp = [6, 5, 4].map(x => ({ x, y: 10 }));
+capa(() => serp.forEach((p, i) =>
+  celda(p, i ? '#22C79B' : '#7ADFC3', 18)));
+// 3. Comida: aparece en una celda libre
+let comida = { x: 14, y: 10 };
+const azar = () =>
+  Math.floor(Math.random() * N);
+const igual = (a, b) =>
+  a.x === b.x && a.y === b.y;
+function nuevaComida() {
+  do comida = { x: azar(), y: azar() };
+  while (serp.some(p => igual(p, comida)));
+}
+capa(() => celda(comida, '#F0475E', 18));
+// 4. Movimiento: un paso cada 100 ms
+const dirs = [{ x: 0, y: -1 }, { x: 0, y: 1 },
+  { x: -1, y: 0 }, { x: 1, y: 0 }];
+let dir = dirs[3], piloto = null;
+const mas = (p, d) =>
+  ({ x: p.x + d.x, y: p.y + d.y });
+const fuera = v => v < 0 || v >= N;
+const choca = p => fuera(p.x) || fuera(p.y)
+  || serp.some(q => igual(p, q));
+setInterval(() => {
+  if (piloto) dir = piloto();
+  const cab = mas(serp[0], dir);
+  if (choca(cab)) return location.reload();
+  serp.unshift(cab);
+  if (igual(cab, comida)) nuevaComida();
+  else serp.pop();
+  pintar();
+}, 100);
+const flechas = ['ArrowUp', 'ArrowDown',
+  'ArrowLeft', 'ArrowRight'];
+addEventListener('keydown', e => {
+  const d = dirs[flechas.indexOf(e.key)];
+  if (d) { piloto = null; dir = d; }
+});
+// 5. Puntaje: lo que creció la serpiente
+capa(() => {
+  g.fillStyle = '#F4F7FA';
+  g.font = 'bold 22px monospace';
+  const puntos = serp.length - 3;
+  g.fillText('Puntos: ' + puntos, 12, 30);
+});
+// 6. IA simple: a la comida sin chocar
+const costo = d => {
+  const p = mas(serp[0], d);
+  if (choca(p)) return 999;
+  return Math.abs(p.x - comida.x) +
+    Math.abs(p.y - comida.y);
+};
+piloto = () => [...dirs]
+  .sort((a, b) => costo(a) - costo(b))[0];
+</script>
