@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ladrillos</title>
+<body style="margin:0;background:#0A0D10">
+<canvas width="400" height="400"></canvas>
+<script>
+// 1. Muro: 6 x 4 ladrillos de colores
+const c = document.querySelector('canvas');
+const g = c.getContext('2d');
+const capas = [], reglas = [], muro = [];
+const tonos = ['#F0475E', '#F5A524',
+  '#22C79B', '#22CDEE'], blanco = '#F4F7FA';
+function caja(x, y, w, h, color) {
+  g.fillStyle = color; g.fillRect(x, y, w, h);
+}
+const pintar = () => capas.forEach(f => f());
+function capa(f) { capas.push(f); pintar(); }
+capa(() => caja(0, 0, 400, 400, '#14181D'));
+const armar = () =>
+  tonos.forEach((color, f) => {
+    for (let x = 35; x < 400; x += 66)
+      muro.push({ x, y: 91 + f * 26, color });
+  });
+armar();
+capa(() => muro.forEach(l =>
+  caja(l.x - 31, l.y - 11, 62, 22, l.color)));
+// 2. Paleta: la mueves con el mouse
+let paleta = 160, piloto = null;
+capa(() => caja(paleta, 370, 80, 12, blanco));
+addEventListener('pointermove', e =>
+  [paleta, piloto] = [e.clientX - 40, null]);
+// 3. Pelota: una posición y una velocidad
+const bola = { x: 90, y: 330, vx: 3, vy: -7 };
+capa(() => caja(bola.x - 7, bola.y - 7,
+  14, 14, '#F5A524'));
+// 4. Rebote: paredes, paleta y ladrillos
+const toca = l => Math.abs(bola.x - l.x) < 35
+  && Math.abs(bola.y - l.y) < 18;
+setInterval(() => {
+  if (piloto) piloto();
+  bola.x += bola.vx; bola.y += bola.vy;
+  if (bola.x < 7 || bola.x > 393)
+    bola.vx *= -1;
+  if (bola.y < 7) bola.vy = 7;
+  const d = (bola.x - paleta) / 80 - 0.5;
+  if (bola.y > 362 && Math.abs(d) < 0.6)
+    [bola.vx, bola.vy] = [d * 10, -7];
+  const i = muro.findIndex(toca);
+  const roto = i >= 0 && muro.splice(i, 1)[0];
+  if (roto) bola.vy *= -1;
+  if (bola.y > 420) bola.y = 330;
+  reglas.forEach(r => r(roto));
+  pintar();
+}, 16);
+// 5. Puntaje: 10 por ladrillo
+let puntos = 0;
+reglas.push(roto => puntos += roto ? 10 : 0);
+function texto(t, x, y, px = 20) {
+  g.fillStyle = blanco;
+  g.font = `bold ${px}px monospace`;
+  g.fillText(t, x, y);
+}
+capa(() => texto('Puntos: ' + puntos, 8, 32));
+// 6. Nivel ganado: chispas y muro nuevo
+let nivel = 1, aviso = 0, chispas = [];
+const chispa = (x, y, color) => chispas.push({
+  x, y, color, vx: Math.random() * 8 - 4,
+  vy: Math.random() * -6, vida: 45 });
+reglas.push(roto => {
+  for (let k = 0; roto && k < 9; k++)
+    chispa(roto.x, roto.y, roto.color);
+  if (!muro.length) {
+    for (let k = 0; k < 160; k++)
+      chispa(200, 230, tonos[k % 4]);
+    nivel++; aviso = 90; armar();
+  }
+  for (const p of chispas)
+    p.x += p.vx, p.y += p.vy, p.vy += 0.25;
+  chispas = chispas.filter(p => --p.vida > 0);
+});
+capa(() => chispas.forEach(p =>
+  caja(p.x, p.y, 5, 5, p.color)));
+capa(() => aviso-- > 0 &&
+  texto(`¡Nivel ${nivel}!`, 80, 250, 48));
+// 7. Piloto: la paleta sigue a la pelota
+const lados = [-26, 16, -10, 30];
+piloto = () => paleta = bola.x - 40
+  + lados[puntos / 10 % 4];
+</script>
