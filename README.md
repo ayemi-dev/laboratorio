@@ -135,6 +135,8 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`y5-neopixel-efectos-luz/`](y5-neopixel-efectos-luz/) | Cinco efectos de luz para tu tira LED: arcoíris, persecución, respiración, fuego y meteorito | F · Microcontroladores |
 | [`y8-mitos-programar/`](y8-mitos-programar/) | 4 mentiras sobre programar (y una es verdad a medias) | Pieza suelta |
 | [`y9-receta-pagina-web/`](y9-receta-pagina-web/) | Receta: tu primera página web (HTML, CSS y JavaScript) | Pieza suelta |
+| [`z2-ladrillos-desde-cero/`](z2-ladrillos-desde-cero/) | Un juego de romper ladrillos en 89 líneas | W · Web desde cero |
+| [`z3-receta-api-node/`](z3-receta-api-node/) | Receta: tu primera API en 5 minutos (Node.js) | Pieza suelta |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
 | [`y6-bug-ariane-5/`](y6-bug-ariane-5/) | El número que hizo explotar un cohete: valida el rango antes de convertir | G · Herramientas de desarrollador |
@@ -158,3 +160,10 @@ git config core.hooksPath .githooks
 El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se suba ningún secreto, y `herramientas/revisar_nombres.py`, que bloquea los términos de una lista local que no se publica.
 | [`y7-git-modo-videojuego/`](y7-git-modo-videojuego/) | Git es un videojuego: commit, rama, merge, conflicto y push en un solo nivel | G · Herramientas de desarrollador |
 | [`y10-lenguajes-carrera/`](y10-lenguajes-carrera/) | ¿Quién gana? Lenguajes 2019 a 2025, en carrera | Pieza suelta |
+| [`z1-css-modo-rpg/`](z1-css-modo-rpg/) | Aprende CSS subiendo de nivel: flex, gap, border-radius, transition y grid | W · Web desde cero |
+| [`z4-duelo-lenguajes/`](z4-duelo-lenguajes/) | Python vs JavaScript: ¡pelea! 5 turnos con datos reales | Pieza suelta |
+| [`z10-inventario-maker/`](z10-inventario-maker/) | Abre los cofres: 8 herramientas gratis para hacer webs, por rareza | W · Web desde cero |
+| [`z6-entrevista-jefe-final/`](z6-entrevista-jefe-final/) | Jefe final: tu primera entrevista de programador junior | Pieza suelta |
+| [`z7-logo-svg-desde-cero/`](z7-logo-svg-desde-cero/) | Dibujo esto solo con código: un robot en SVG y CSS | W · Web desde cero |
+| [`z5-semaforo-isometrico/`](z5-semaforo-isometrico/) | Un semáforo con ESP32, pieza por pieza (MicroPython) | Pieza suelta |
+| [`z8-tablero-git/`](z8-tablero-git/) | Git: el juego de mesa. Tres escaleras y tres toboganes | G · Herramientas de desarrollador |
