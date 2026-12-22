@@ -1,0 +1,46 @@
+/* Nivel 1: así empiezan los botones, cada uno en su renglón */
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  background: #f4f7fa;
+}
+.btn {
+  display: block;
+  padding: 10px 20px;
+  border: 3px solid #0e1217;
+  background: #3b4fe3;
+  color: #fff;
+  font: inherit;
+  font-size: 31px;
+  font-weight: 800;
+}
+
+/* Cofre: display flex, +10 ALINEAR */
+.menu {
+  display: flex;
+}
+
+/* Enemigo: gap, +5 ESPACIO */
+.menu {
+  gap: 16px;
+}
+
+/* Cofre: border-radius, +3 ESTILO */
+.btn {
+  border-radius: 12px;
+}
+
+/* Enemigo: transition, +8 MOVIMIENTO */
+.btn {
+  transition: transform .3s;
+}
+.btn:hover {
+  transform: scale(1.15);
+}
+
+/* Jefe final: grid, +15 DISEÑO */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
