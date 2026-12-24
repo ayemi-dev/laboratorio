@@ -183,3 +183,4 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 
 | [`u3-reaccion-en-cadena-eventos/`](u3-reaccion-en-cadena-eventos/) | Un clic, toda la cadena: captura, objetivo y burbujeo | W · Web desde cero |
 | [`u8-css-tarjeta-cristal-ayemi/`](u8-css-tarjeta-cristal-ayemi/) | Rayos X a nuestra tarjeta: las 6 capas del cristal de ayemi.org | W · Web desde cero |
+| [`u13-laboratorio-ayemi/`](u13-laboratorio-ayemi/) | Expedientes del laboratorio: Chispa, Enlace, Impulso y WaBot | Pieza suelta |
