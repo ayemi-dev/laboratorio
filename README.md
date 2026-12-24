@@ -176,3 +176,4 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 
 | [`v1-python-plataformas/`](v1-python-plataformas/) | Python en cinco saltos: print, variable, if, for y def | D · Python que resuelve problemas |
 | [`v5-pizarra-paquete-internet/`](v5-pizarra-paquete-internet/) | Tu mensaje cruza el océano: el viaje de un paquete por internet | W · Web desde cero |
+| [`v9-mapa-tesoro-web/`](v9-mapa-tesoro-web/) | El mapa para programar web: de HTML a tu primer proyecto en línea | W · Web desde cero |
