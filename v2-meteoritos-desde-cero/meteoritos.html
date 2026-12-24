@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Meteoritos</title>
+<body style="margin:0;background:#0A0D10">
+<canvas width="400" height="400"></canvas>
+<script>
+// 1. Cielo: estrellas en tres capas
+const g = document.querySelector('canvas')
+  .getContext('2d');
+const capas = [], reglas = [], cielo = [];
+let t = 0, ritmo = 1;
+const azar = n => Math.random() * n;
+const caja = (x, y, w, h, c) =>
+  (g.fillStyle = c, g.fillRect(x, y, w, h));
+const pintar = () => capas.forEach(f => f());
+const capa = f => (capas.push(f), pintar());
+capa(() => caja(0, 0, 400, 400, '#06080B'));
+for (let k = 0; k < 120; k++) cielo.push({
+  x: azar(400), y: azar(400), z: k % 3 + 1 });
+const luz = ['#4A515B', '#8E9BF2', '#F4F7FA'];
+capa(() => cielo.forEach(s => caja(s.x, s.y,
+  s.z, s.z, luz[s.z - 1])));
+reglas.push(() => t++, () => cielo.forEach(
+  s => s.y = (s.y + s.z * ritmo / 2) % 400));
+setInterval(() => (reglas.forEach(r => r()),
+  pintar()), 16);
+// 2. Nave: la mueves con el mouse
+const nave = { x: 200, y: 340 }; let piloto;
+addEventListener('pointermove', e =>
+  [nave.x, piloto] = [e.clientX, null]);
+reglas.push(() => piloto && piloto());
+capa(() => {
+  const { x, y } = nave;
+  caja(x - 3, y + 9, 6, 3 + t % 9, '#F5A524');
+  caja(x - 4, y - 18, 8, 28, '#22CDEE');
+  caja(x - 16, y - 2, 32, 10, '#22CDEE');
+});
+// 3. Meteoritos: caen sin parar
+let rocas = [], salen = 0;
+const roca = () => ({ x: azar(400), y: -30,
+  r: 10 + azar(14), v: 1.5 + azar(2) });
+reglas.push(() => {
+  if (t % 20 == 0) rocas.push(roca());
+  salen = 0; rocas.forEach(m =>
+    salen += (m.y += m.v * ritmo) >= 430);
+  rocas = rocas.filter(m => m.y < 430);
+});
+capa(() => rocas.forEach(({ x, y, r }) => {
+  caja(x - r, y - r / 2, 2 * r, r, '#C95D24');
+  caja(x - r / 2, y - r, r, 2 * r, '#C95D24');
+  caja(x, y - r / 2, r / 2, r / 2, '#8A3D17');
+}));
+// 4. Choque: la nave estalla en chispas
+let chispas = [];
+const fuego = ['#F0475E', '#F5A524', luz[2]];
+reglas.push(() => {
+  const i = rocas.findIndex(m => Math.hypot(
+    m.x - nave.x, m.y - nave.y) < m.r + 10);
+  if (i >= 0 && nave.y == 340) {
+    rocas.splice(i, 1); nave.y = 480;
+    for (let a = 0; a < 99; a++) chispas.push(
+      { x: nave.x, y: 340, a, v: azar(6) });
+  } else if (nave.y > 340) nave.y -= 2;
+  for (const p of chispas) p.v *= 0.96,
+    p.x += p.v * Math.cos(p.a),
+    p.y += p.v * Math.sin(p.a);
+  chispas = chispas.filter(p => p.v > 0.2);
+});
+capa(() => chispas.forEach(p => caja(p.x, p.y,
+  6, 6, fuego[Math.min(2, p.v | 0)])));
+// 5. Puntaje: meteoritos esquivados
+let puntos = 0;
+reglas.push(() => puntos =
+  nave.y > 340 ? 0 : puntos + salen);
+g.font = 'bold 18px monospace';
+const texto = (s, x) => (g.fillStyle = luz[2],
+  g.fillText(s, x, 28));
+capa(() => texto('Esquivados: ' + puntos, 9));
+// 6. Velocidad: sube cada 20 esquivados
+reglas.push(() => ritmo = Math.min(3,
+  1 + (puntos / 20 | 0)));
+capa(() => texto('x' + ritmo, 350));
+// 7. Piloto: mira adelante y esquiva solo
+const ir = (d, k) => Math.max(-6 * k,
+  Math.min(6 * k, d));
+piloto = () => {
+  let mejor = nave.x, menor = Infinity;
+  for (let x = 20; x < 390; x += 15) {
+    let r = Math.abs(x - nave.x) / 50;
+    for (let k = 1; k < 40; k++)
+      for (const m of rocas)
+        if (Math.hypot(m.x - nave.x - ir(x -
+          nave.x, k), m.y + m.v * ritmo * k
+          - 340) < m.r + 16) r += 99 / k;
+    if (r < menor) [mejor, menor] = [x, r];
+  }
+  nave.x += ir(mejor - nave.x, 1);
+};
+</script>

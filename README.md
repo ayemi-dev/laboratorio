@@ -179,3 +179,7 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 | [`v9-mapa-tesoro-web/`](v9-mapa-tesoro-web/) | El mapa para programar web: de HTML a tu primer proyecto en línea | W · Web desde cero |
 | [`u1-escape-room-javascript/`](u1-escape-room-javascript/) | Escape room de JavaScript: typeof null, 0.1 + 0.2 y [] + [] | W · Web desde cero |
 | [`u2-cartas-lenguajes/`](u2-cartas-lenguajes/) | Abre tu sobre de lenguajes: cinco cartas con datos de 2026 | Pieza suelta |
+| [`u4-documental-vida-de-un-bug/`](u4-documental-vida-de-un-bug/) | Así nace un bug: un documental de pruebas unitarias | G · Herramientas de desarrollador |
+
+| [`u3-reaccion-en-cadena-eventos/`](u3-reaccion-en-cadena-eventos/) | Un clic, toda la cadena: captura, objetivo y burbujeo | W · Web desde cero |
+| [`u8-css-tarjeta-cristal-ayemi/`](u8-css-tarjeta-cristal-ayemi/) | Rayos X a nuestra tarjeta: las 6 capas del cristal de ayemi.org | W · Web desde cero |
