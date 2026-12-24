@@ -137,6 +137,8 @@ Código y guías de los videos cortos del **Laboratorio Ayemi**. Cada video plan
 | [`y9-receta-pagina-web/`](y9-receta-pagina-web/) | Receta: tu primera página web (HTML, CSS y JavaScript) | Pieza suelta |
 | [`z2-ladrillos-desde-cero/`](z2-ladrillos-desde-cero/) | Un juego de romper ladrillos en 89 líneas | W · Web desde cero |
 | [`z3-receta-api-node/`](z3-receta-api-node/) | Receta: tu primera API en 5 minutos (Node.js) | Pieza suelta |
+| [`v3-receta-esp32-temperatura/`](v3-receta-esp32-temperatura/) | Receta: un termómetro con ESP32 | Pieza suelta |
+| [`v2-meteoritos-desde-cero/`](v2-meteoritos-desde-cero/) | Una nave que esquiva meteoritos en 99 líneas | W · Web desde cero |
 
 **¿Necesitas algo más específico? Lo construimos:** https://ayemi.org/enlaces
 | [`y6-bug-ariane-5/`](y6-bug-ariane-5/) | El número que hizo explotar un cohete: valida el rango antes de convertir | G · Herramientas de desarrollador |
@@ -167,3 +169,10 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 | [`z7-logo-svg-desde-cero/`](z7-logo-svg-desde-cero/) | Dibujo esto solo con código: un robot en SVG y CSS | W · Web desde cero |
 | [`z5-semaforo-isometrico/`](z5-semaforo-isometrico/) | Un semáforo con ESP32, pieza por pieza (MicroPython) | Pieza suelta |
 | [`z8-tablero-git/`](z8-tablero-git/) | Git: el juego de mesa. Tres escaleras y tres toboganes | G · Herramientas de desarrollador |
+| [`v10-comic-primer-bug/`](v10-comic-primer-bug/) | El primer bug era real: la polilla de 1947 en la Harvard Mark II | G · Herramientas de desarrollador |
+| [`v7-base-datos-papel/`](v7-base-datos-papel/) | Una base de datos de papel: tabla, fila, llave primaria, SELECT, WHERE y JOIN | H · Desarrollo web |
+| [`v6-podcast-matematicas/`](v6-podcast-matematicas/) | ¿Matemáticas para programar? Cuatro respuestas honestas | Pieza suelta |
+| [`v4-trivia-comandos/`](v4-trivia-comandos/) | ¿Qué hace este comando? Trivia de terminal | G · Herramientas de desarrollador |
+
+| [`v1-python-plataformas/`](v1-python-plataformas/) | Python en cinco saltos: print, variable, if, for y def | D · Python que resuelve problemas |
+| [`v5-pizarra-paquete-internet/`](v5-pizarra-paquete-internet/) | Tu mensaje cruza el océano: el viaje de un paquete por internet | W · Web desde cero |
