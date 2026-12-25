@@ -185,3 +185,10 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 | [`u8-css-tarjeta-cristal-ayemi/`](u8-css-tarjeta-cristal-ayemi/) | Rayos X a nuestra tarjeta: las 6 capas del cristal de ayemi.org | W · Web desde cero |
 | [`u13-laboratorio-ayemi/`](u13-laboratorio-ayemi/) | Expedientes del laboratorio: Chispa, Enlace, Impulso y WaBot | Pieza suelta |
 | [`u6-tour-ayemi-org/`](u6-tour-ayemi-org/) | Así se ve Ayemi ahora: tour por ayemi.org | Pieza suelta |
+| [`u11-scroll-hipnotico-ayemi/`](u11-scroll-hipnotico-ayemi/) | Scroll por ayemi.org: las cuatro páginas sin cortes | Pieza suelta |
+| [`u9-marcador-taller-ayemi/`](u9-marcador-taller-ayemi/) | ¡Gol! 740 pruebas: el marcador del taller de ayemi.org | C · Web moderna |
+| [`u7-unboxing-proyectos-ayemi/`](u7-unboxing-proyectos-ayemi/) | Unboxing de proyectos: la galería de ayemi.org, tarjeta por tarjeta | C · Web moderna |
+| [`u12-aurora-y-cristal-ayemi/`](u12-aurora-y-cristal-ayemi/) | Pura luz: los 8 efectos de luz de ayemi.org con su CSS real | W · Web desde cero |
+| [`u5-telenovela-frontend-backend/`](u5-telenovela-frontend-backend/) | Origen cruzado: Backend respondió 200 y era CORS | W · Web desde cero |
+
+| [`u10-de-la-placa-a-la-web/`](u10-de-la-placa-a-la-web/) | Esta placa abre una p?gina: del QR en el cobre a ayemi.org | B ? PCB |
