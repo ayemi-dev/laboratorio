@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcador del taller</title>
+<style>
+  :root {
+    --lienzo: #06080B;
+    --grafito: #0E1217;
+    --texto: #F4F7FA;
+    --suave: #949CA8;
+    --cian: #0BC5EA;
+    --cobre: #E8743A;
+    --cristal: rgb(255 255 255 / 0.035);
+    --cristal-fuerte: rgb(255 255 255 / 0.06);
+    --cristal-borde: rgb(255 255 255 / 0.09);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(60vmax 40vmax at 50% -10%, rgb(11 197 234 / 0.18), transparent), var(--lienzo);
+    color: var(--texto);
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+  }
+  main { width: min(640px, 100%); }
+  .marcador {
+    background: linear-gradient(180deg, var(--cristal-fuerte), var(--cristal));
+    border: 1px solid var(--cristal-borde);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.08), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .arriba { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .etiqueta { font: 600 13px/1 ui-monospace, Consolas, monospace; letter-spacing: 0.08em; color: var(--suave); }
+  .punto {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cian); margin-right: 8px; vertical-align: middle;
+    animation: latido 1.6s ease-in-out infinite;
+  }
+  .punto.quieto { background: var(--cobre); animation: none; }
+  @keyframes latido { 50% { opacity: 0.35; } }
+  .jugada { font: 600 13px/1 ui-monospace, Consolas, monospace; color: var(--suave); }
+  .titulo { margin: 16px 0 4px; font-size: 20px; font-weight: 700; min-height: 2.4em; }
+  .cifras { display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; margin-top: 8px; }
+  .cifra { font: 800 clamp(56px, 16vw, 96px)/1 ui-monospace, Consolas, monospace; color: var(--cian); font-variant-numeric: tabular-nums; }
+  .nombre { font: 600 14px/1.2 ui-monospace, Consolas, monospace; color: var(--suave); text-transform: uppercase; }
+  .gol {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 900 clamp(64px, 18vw, 120px)/1 system-ui, sans-serif; color: var(--cobre);
+    opacity: 0; pointer-events: none; transform: scale(0.8);
+    transition: opacity 0.2s, transform 0.3s;
+  }
+  .gol.si { opacity: 1; transform: scale(1); }
+  .dato { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--cristal-borde); font: 500 15px/1.4 ui-monospace, Consolas, monospace; }
+  .botones { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  button {
+    font: 700 16px/1 system-ui, sans-serif; color: var(--lienzo); background: var(--cian);
+    border: 0; border-radius: 999px; padding: 14px 22px; cursor: pointer; min-height: 44px;
+  }
+  button.secundario { background: transparent; color: var(--texto); border: 1px solid var(--cristal-borde); }
+  .fuente { margin-top: 16px; font: 12px/1.4 ui-monospace, Consolas, monospace; color: var(--suave); }
+  @media (prefers-reduced-motion: reduce) { .punto { animation: none; } .gol { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="marcador" aria-live="polite">
+    <div class="arriba">
+      <span class="etiqueta"><span class="punto" id="punto"></span><span id="estado">EN EL TALLER</span></span>
+      <span class="jugada" id="jugada">JUGADA 0/4</span>
+    </div>
+    <div class="titulo" id="titulo">Pulsa «Jugar» para contar los cuatro datos.</div>
+    <div class="cifras" id="cifras"></div>
+    <div class="dato" id="dato">&nbsp;</div>
+    <div class="gol" id="gol">¡GOL!</div>
+  </div>
+  <div class="botones">
+    <button id="jugar">Jugar</button>
+    <button id="siguiente" class="secundario">Siguiente jugada</button>
+  </div>
+  <p class="fuente">Datos tal cual los muestra ayemi.org/proyectos, sección «En el taller», el 24/12/2026. Si la página
+  cambia, cambia la lista JUGADAS de abajo (el renglón de la consola de comandos.md te da los datos del día).</p>
+</main>
+<script>
+  // Cada jugada es una tarjeta de «En el taller». «cifras» son las que suben en el marcador;
+  // «dato» es el texto de la tarjeta, carácter por carácter.
+  const JUGADAS = [
+    { titulo: 'Una API pública con contrato, llaves y límites', estado: 'Demo en pruebas',
+      cifras: [{ valor: 154, nombre: 'pruebas' }, { valor: 37, nombre: 'recorridos e2e' }],
+      dato: '154 pruebas · 37 recorridos e2e' },
+    { titulo: 'Reservas con pago y recordatorio por WhatsApp', estado: 'Demo en pruebas',
+      cifras: [{ valor: 363, nombre: 'pruebas automatizadas' }],
+      dato: '363 pruebas automatizadas' },
+    { titulo: 'Un medidor de consumo eléctrico con ESP32', estado: 'En construcción',
+      cifras: [],
+      dato: 'Firmware, broker y panel listos' },
+    { titulo: 'Facturación electrónica CFDI 4.0', estado: 'En construcción',
+      cifras: [{ valor: 740, nombre: 'pruebas' }, { valor: 96, nombre: '% de cobertura' }],
+      dato: '740 pruebas · 96 % de cobertura' },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let actual = -1;
+  let enJuego = false;
+
+  // Sube un número de 0 a «valor» en «ms» milisegundos, frenando al final.
+  function contar(elemento, valor, ms) {
+    return new Promise((listo) => {
+      if (sinMovimiento) { elemento.textContent = valor; listo(); return; }
+      const inicio = performance.now();
+      function paso(ahora) {
+        const t = Math.min(1, (ahora - inicio) / ms);
+        const suave = 1 - Math.pow(1 - t, 3);
+        elemento.textContent = Math.round(valor * suave);
+        if (t < 1) requestAnimationFrame(paso); else listo();
+      }
+      requestAnimationFrame(paso);
+    });
+  }
+
+  const esperar = (ms) => new Promise((listo) => setTimeout(listo, sinMovimiento ? 0 : ms));
+
+  async function jugar(indice) {
+    const j = JUGADAS[indice];
+    $('jugada').textContent = 'JUGADA ' + (indice + 1) + '/' + JUGADAS.length;
+    $('estado').textContent = j.estado.toUpperCase();
+    $('punto').classList.toggle('quieto', j.estado !== 'Demo en pruebas');
+    $('titulo').textContent = j.titulo;
+    $('dato').innerHTML = '&nbsp;';
+    const cifras = $('cifras');
+    cifras.innerHTML = '';
+    if (j.cifras.length === 0) {
+      // Sin cifra: se encienden las partes listas, una por una.
+      for (const parte of ['firmware', 'broker', 'panel']) {
+        const caja = document.createElement('div');
+        caja.innerHTML = '<div class="cifra">✓</div><div class="nombre"></div>';
+        caja.querySelector('.nombre').textContent = parte;
+        cifras.appendChild(caja);
+        await esperar(450);
+      }
+    } else {
+      for (const c of j.cifras) {
+        const caja = document.createElement('div');
+        caja.innerHTML = '<div class="cifra">0</div><div class="nombre"></div>';
+        caja.querySelector('.nombre').textContent = c.nombre;
+        cifras.appendChild(caja);
+        await contar(caja.querySelector('.cifra'), c.valor, 1200);
+      }
+    }
+    $('dato').textContent = j.dato;
+    $('gol').textContent = j.cifras.length ? '¡GOL!' : '¡LISTOS!';
+    $('gol').classList.add('si');
+    await esperar(900);
+    $('gol').classList.remove('si');
+  }
+
+  async function siguiente() {
+    if (enJuego) return;
+    enJuego = true;
+    actual = (actual + 1) % JUGADAS.length;
+    await jugar(actual);
+    enJuego = false;
+  }
+
+  async function partido() {
+    if (enJuego) return;
+    enJuego = true;
+    for (let i = 0; i < JUGADAS.length; i++) {
+      actual = i;
+      await jugar(i);
+      await esperar(600);
+    }
+    enJuego = false;
+  }
+
+  $('jugar').addEventListener('click', partido);
+  $('siguiente').addEventListener('click', siguiente);
+</script>
+</body>
+</html>
