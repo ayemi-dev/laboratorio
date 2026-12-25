@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reacción en cadena</title>
+<style>
+  body { background: #06080B; color: #F4F7FA;
+         font: 20px monospace; padding: 24px; }
+  button { font: inherit; padding: 12px 32px; }
+  #foco { opacity: .3; }
+  #foco.encendido { opacity: 1; color: #F5A524; }
+</style>
+</head>
+<body>
+<button id="boton">Clic</button>
+<p id="foco">● evento manejado</p>
+<ol id="lista"></ol>
+<script>
+const boton = document.querySelector('#boton');
+const foco = document.querySelector('#foco');
+const lista = document.querySelector('#lista');
+const fases = ['', 'captura', 'objetivo',
+  'burbujeo'];
+
+// Cada clic empieza con la lista vacía.
+window.addEventListener('click', () => {
+  lista.replaceChildren();
+  foco.classList.remove('encendido');
+}, true);
+
+// Anota la fase y el nodo por donde pasa.
+function anotar(nombre) {
+  return (e) => {
+    const li = document.createElement('li');
+    li.textContent =
+      fases[e.eventPhase] + ' · ' + nombre;
+    lista.append(li);
+  };
+}
+
+const piezas = [
+  [window, 'window'],
+  [document, 'document'],
+  [document.documentElement, 'html'],
+  [document.body, 'body'],
+  [boton, 'button'],
+];
+
+for (const [nodo, nombre] of piezas) {
+  // true: escucha de bajada (captura)
+  nodo.addEventListener('click',
+    anotar(nombre), true);
+  // sin true: escucha de subida (burbujeo)
+  nodo.addEventListener('click',
+    anotar(nombre));
+}
+
+// El último eslabón: enciende el foco.
+window.addEventListener('click', () => {
+  foco.classList.add('encendido');
+});
+</script>
+</body>
+</html>
