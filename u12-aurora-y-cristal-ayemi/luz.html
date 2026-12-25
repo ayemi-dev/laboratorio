@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pura luz · los efectos de ayemi.org</title>
+<!--
+  Los ocho efectos de luz de ayemi.org con su CSS real (src/styles/ayemi-luz.css,
+  commit f772d3c), con los tokens de src/styles/ayemi-tokens.css ya sustituidos
+  por su valor del tema oscuro. Cada bloque cita su archivo y su línea.
+  Laboratorio Ayemi · serie Web desde cero · 24/12/2026.
+-->
+<style>
+  :root {
+    --ay-lienzo: #06080B;
+    --ay-acento: #0BC5EA;
+    --ay-azul-500: #3B4FE3;
+    --ay-azul-300: #8E9BF2;
+    --ay-materia: #E8743A;
+    --ay-texto: #F4F7FA;
+    --ay-texto-suave: #949CA8;
+    --ay-cristal: rgb(255 255 255 / 0.035);
+    --ay-cristal-fuerte: rgb(255 255 255 / 0.06);
+    --ay-cristal-borde: rgb(255 255 255 / 0.09);
+    --ay-cristal-borde-fuerte: rgb(255 255 255 / 0.16);
+    --ay-cristal-brillo: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+    --ay-desenfoque: 20px;
+    --ay-resplandor-sm: 0 0 12px rgb(11 197 234 / 0.35);
+    --ay-resplandor-md: 0 0 32px rgb(11 197 234 / 0.3), 0 0 8px rgb(11 197 234 / 0.45);
+    --ay-elevacion-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+    --ay-elevacion-2: 0 2px 4px rgb(0 0 0 / 0.5), 0 24px 48px -12px rgb(0 0 0 / 0.7);
+    --ay-foco-luz: rgb(11 197 234 / 0.16);
+    --ay-curva-corriente: cubic-bezier(0.65, 0, 0.35, 1);
+    --ay-curva-revelado: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 220vh;
+    background: var(--ay-lienzo);
+    color: var(--ay-texto);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  code { font-family: ui-monospace, Consolas, monospace; color: var(--ay-acento); }
+  .nota { color: var(--ay-texto-suave); font-size: 14px; }
+
+  /* 3 · Grano · ayemi-luz.css:25-34 */
+  .luz-grano {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+  body.grano-fuerte .luz-grano { opacity: 0.35; }
+
+  /* 5 · Cristal · ayemi-luz.css:118-124 (la barra de arriba, Navbar.jsx:85) */
+  .luz-cristal {
+    background: var(--ay-cristal);
+    border: 1px solid var(--ay-cristal-borde);
+    box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-1);
+    -webkit-backdrop-filter: blur(var(--ay-desenfoque)) saturate(1.4);
+    backdrop-filter: blur(var(--ay-desenfoque)) saturate(1.4);
+  }
+  body.sin-cristal .luz-cristal { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .barra {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: min(92vw, 640px);
+    height: 56px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 20px;
+  }
+
+  /* 1 · Aurora · ayemi-luz.css:54-97 */
+  .portada { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; padding: 120px 24px 160px; }
+  .luz-aurora { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .luz-aurora > span {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: luz-deriva 26s var(--ay-curva-corriente) infinite alternate;
+  }
+  .luz-aurora > span:nth-child(1) {
+    left: -20vmax;
+    top: -35vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-acento) 26%, transparent), transparent);
+  }
+  .luz-aurora > span:nth-child(2) {
+    right: -25vmax;
+    top: -20vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-azul-500) 24%, transparent), transparent);
+    animation-duration: 32s;
+    animation-direction: alternate-reverse;
+  }
+  .luz-aurora > span:nth-child(3) {
+    left: 20%;
+    bottom: -45vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-materia) 14%, transparent), transparent);
+    animation-duration: 38s;
+  }
+  @keyframes luz-deriva {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+  }
+  body.rapido .luz-aurora > span { animation-duration: 3.25s; }
+  body.rapido .luz-aurora > span:nth-child(2) { animation-duration: 4s; }
+  body.rapido .luz-aurora > span:nth-child(3) { animation-duration: 4.75s; }
+
+  /* 2 · Horizonte · ayemi-luz.css:101-115 */
+  .luz-horizonte {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 160%;
+    height: 360px;
+    transform: translate(-50%, 62%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--ay-lienzo) 86%, transparent 100%);
+    box-shadow:
+      0 -1px 0 0 color-mix(in oklab, var(--ay-acento) 70%, transparent),
+      0 -24px 80px -16px color-mix(in oklab, var(--ay-acento) 45%, transparent);
+  }
+
+  /* 4 · Borde de luz que gira · ayemi-luz.css:355-390 */
+  .luz-orden {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 32px;
+    padding: 1px;
+    background: var(--ay-cristal-borde-fuerte);
+    box-shadow: var(--ay-elevacion-2), 0 0 48px -8px color-mix(in oklab, var(--ay-acento) 35%, transparent);
+    max-width: 520px;
+    margin-top: 40px;
+  }
+  .luz-orden::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: 140%;
+    aspect-ratio: 1;
+    background: conic-gradient(
+      transparent 0deg,
+      var(--ay-acento) 60deg,
+      var(--ay-azul-300) 110deg,
+      transparent 170deg,
+      transparent 200deg,
+      var(--ay-materia) 260deg,
+      transparent 320deg
+    );
+    animation: luz-gira 6s linear infinite;
+  }
+  @keyframes luz-gira {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  .luz-orden-interior { border-radius: 31px; background: #0E1217; padding: 18px 22px; color: var(--ay-texto-suave); }
+
+  /* 6 y 7 · Foco y filo de la tarjeta · ayemi-luz.css:128-185 */
+  .luz-tarjeta {
+    position: relative;
+    isolation: isolate;
+    border-radius: 24px;
+    background: linear-gradient(180deg, var(--ay-cristal-fuerte), var(--ay-cristal));
+    border: 1px solid var(--ay-cristal-borde);
+    box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-1);
+    padding: 32px;
+    max-width: 520px;
+    margin: 48px auto;
+  }
+  .luz-tarjeta::before,
+  .luz-tarjeta::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .luz-tarjeta::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      480px circle at var(--mx, 50%) var(--my, 0%),
+      var(--ay-foco-luz),
+      transparent 60%
+    );
+  }
+  .luz-tarjeta::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      var(--ay-acento),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .luz-tarjeta:hover::before,
+  .luz-tarjeta:hover::after { opacity: 1; }
+  .luz-tarjeta:hover { border-color: var(--ay-cristal-borde-fuerte); box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-2); }
+
+  /* 8 · Destello del botón primario · ayemi-luz.css:249-273 */
+  .luz-boton {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 0;
+    border-radius: 9999px;
+    padding: 14px 28px;
+    font: 700 16px system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .luz-boton-primario {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--ay-acento) 82%, white), var(--ay-acento));
+    color: #06080B;
+    box-shadow: inset 0 1px 0 0 color-mix(in oklab, white 45%, transparent), var(--ay-resplandor-sm);
+  }
+  .luz-boton-primario:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 0 color-mix(in oklab, white 45%, transparent), var(--ay-resplandor-md);
+  }
+  .luz-boton-primario::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, white 55%, transparent) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 800ms var(--ay-curva-revelado);
+  }
+  .luz-boton-primario:hover::after { transform: translateX(120%); }
+
+  .controles { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 24px auto; max-width: 520px; font-size: 14px; }
+  .seccion { padding: 24px; }
+  h1 { font-size: clamp(36px, 8vw, 64px); line-height: 1.05; margin: 0 0 16px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  .relleno p { max-width: 520px; margin: 16px auto; color: var(--ay-texto-suave); }
+</style>
+</head>
+<body>
+  <div class="luz-grano" aria-hidden="true"></div>
+
+  <header class="barra luz-cristal">
+    <strong>Pura luz</strong>
+    <span class="nota">5 · cristal</span>
+  </header>
+
+  <section class="portada">
+    <div class="luz-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="luz-horizonte" aria-hidden="true"></div>
+    <h1>Pura luz.</h1>
+    <p class="nota">1 · aurora (tres luces: 26, 32 y 38 s) · 2 · horizonte (el arco de abajo) · 3 · grano (encima de todo, al 3.5 %)</p>
+    <div class="luz-orden">
+      <div class="luz-orden-interior">4 · borde de luz: una vuelta cada 6 s</div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="controles">
+      <label><input type="checkbox" id="rapido"> Aurora ×8</label>
+      <label><input type="checkbox" id="grano"> Grano ×10</label>
+      <label><input type="checkbox" id="cristal"> Quitar el desenfoque de la barra</label>
+    </div>
+
+    <article class="luz-tarjeta" data-foco>
+      <h2>6 · foco y 7 · filo</h2>
+      <p class="nota">Pasa el puntero por esta tarjeta: la luz de 480 px te sigue por dentro y el anillo de 1 px se
+        enciende donde estás. El JavaScript de abajo solo pone <code>--mx</code> y <code>--my</code>.</p>
+      <button class="luz-boton luz-boton-primario" type="button">8 · destello</button>
+    </article>
+
+    <div class="relleno">
+      <p>Baja la página: el texto pasa por debajo de la barra de arriba y se desenfoca 20 px. Marca «Quitar el
+        desenfoque» para verlo sin <code>backdrop-filter</code>.</p>
+      <p>La aurora y el grano no son video ni imágenes: son tres degradados radiales que se mueven con
+        <code>transform</code> y un ruido SVG con <code>feTurbulence</code>.</p>
+      <p>Todo el CSS de esta página es el de ayemi.org (src/styles/ayemi-luz.css), con los tokens ya sustituidos.</p>
+      <p>Laboratorio Ayemi · serie Web desde cero.</p>
+    </div>
+  </section>
+
+<script>
+  // Como EfectosLuz.jsx:35-44 de ayemi.org: pone la posición del puntero en --mx y --my.
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target instanceof Element ? e.target.closest('[data-foco]') : null;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  const casilla = (id, clase) =>
+    document.getElementById(id).addEventListener('change', (e) => document.body.classList.toggle(clase, e.target.checked));
+  casilla('rapido', 'rapido');
+  casilla('grano', 'grano-fuerte');
+  casilla('cristal', 'sin-cristal');
+</script>
+</body>
+</html>
