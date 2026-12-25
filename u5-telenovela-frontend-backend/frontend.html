@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b0d12; color: #f4f7fa; padding: 2rem; }
+  #estado { font-size: 2rem; font-weight: 800; }
+  .bien { color: #2fd39a; }
+  .mal { color: #f0475e; }
+</style>
+</head>
+<body>
+<h1>Frontend</h1>
+<p id="estado">Esperando a Backend…</p>
+<p id="detalle"></p>
+<script>
+const estado = document.querySelector('#estado');
+const detalle = document.querySelector('#detalle');
+
+fetch('http://localhost:8001/datos')
+  .then((respuesta) => {
+    estado.textContent = respuesta.status + ' ' + respuesta.statusText;
+    estado.className = respuesta.ok ? 'bien' : 'mal';
+    return respuesta.json();
+  })
+  .then((datos) => {
+    detalle.textContent = datos.mensaje;
+  })
+  .catch((error) => {
+    estado.textContent = 'Error: ' + error.message;
+    estado.className = 'mal';
+    detalle.textContent = 'No veo el estado. Mira la consola (F12).';
+  });
+</script>
+</body>
+</html>
