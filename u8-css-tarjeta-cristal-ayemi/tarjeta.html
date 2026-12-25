@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayos X a la tarjeta de cristal</title>
+<style>
+  /* ------------------------------------------------------------------
+     La tarjeta de cristal de ayemi.org, en un solo archivo.
+     Cada regla dice de qué archivo y línea del código de ayemi.org sale.
+     Los tokens (var(--ay-...)) se dejaron con su valor del tema oscuro
+     (ayemi-tokens.css, renglones 203 a 237).
+     ------------------------------------------------------------------ */
+  :root {
+    --ay-lienzo: #06080B;               /* ayemi-tokens.css:204 */
+    --ay-superficie: #0F1318;           /* ayemi-tokens.css:205 */
+    --ay-superficie-elevada: #161B22;   /* ayemi-tokens.css:206 */
+    --ay-borde-fuerte: #1F252E;         /* ayemi-tokens.css:208 */
+    --ay-texto: #F4F7FA;                /* ayemi-tokens.css:209 */
+    --ay-texto-suave: #949CA8;          /* ayemi-tokens.css:210 */
+    --ay-acento: #0BC5EA;               /* ayemi-tokens.css:212 */
+    --ay-azul-500: #3B4FE3;             /* ayemi-tokens.css:34 */
+    --ay-materia: #E8743A;              /* ayemi-tokens.css:216 */
+    --ay-cristal: rgb(255 255 255 / 0.035);              /* ayemi-tokens.css:218 */
+    --ay-cristal-fuerte: rgb(255 255 255 / 0.06);        /* ayemi-tokens.css:219 */
+    --ay-cristal-borde: rgb(255 255 255 / 0.09);         /* ayemi-tokens.css:220 */
+    --ay-cristal-borde-fuerte: rgb(255 255 255 / 0.16);  /* ayemi-tokens.css:221 */
+    --ay-cristal-brillo: inset 0 1px 0 0 rgb(255 255 255 / 0.08);  /* ayemi-tokens.css:222 */
+    --ay-desenfoque: 20px;                                /* ayemi-tokens.css:223 */
+    --ay-elevacion-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px rgb(0 0 0 / 0.6);  /* ayemi-tokens.css:228 */
+    --ay-foco-luz: rgb(11 197 234 / 0.16);                /* ayemi-tokens.css:231 */
+    --ay-radio-xl: 16px;                                  /* ayemi-tokens.css:163 */
+    --ay-radio-2xl: 24px;                                 /* ayemi-tokens.css:164 */
+    --ay-curva-corriente: cubic-bezier(0.65, 0, 0.35, 1); /* ayemi-tokens.css:187 */
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 200vh;               /* para poder bajar y ver la barra encima */
+    background: var(--ay-lienzo);
+    color: var(--ay-texto);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ── Capa 1 · Aurora: ayemi-luz.css:54-97 ─────────────────────────── */
+  .luz-aurora {
+    position: fixed;                 /* en ayemi.org es absolute dentro de la cabecera */
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .luz-aurora > span {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: luz-deriva 26s var(--ay-curva-corriente) infinite alternate;
+  }
+  .luz-aurora > span:nth-child(1) {
+    left: -20vmax;
+    top: -35vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-acento) 26%, transparent), transparent);
+  }
+  .luz-aurora > span:nth-child(2) {
+    right: -25vmax;
+    top: -20vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-azul-500) 24%, transparent), transparent);
+    animation-duration: 32s;
+    animation-direction: alternate-reverse;
+  }
+  .luz-aurora > span:nth-child(3) {
+    left: 20%;
+    bottom: -45vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-materia) 14%, transparent), transparent);
+    animation-duration: 38s;
+  }
+  @keyframes luz-deriva {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+  }
+
+  /* ── Capas 2, 3 y 4 · La tarjeta: ayemi-luz.css:128-139 ───────────── */
+  .luz-tarjeta {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--ay-radio-2xl);                                      /* :131 */
+    background: linear-gradient(180deg, var(--ay-cristal-fuerte), var(--ay-cristal));  /* :132 · capa 2 */
+    border: 1px solid var(--ay-cristal-borde);                               /* :133 · capa 3 */
+    box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-1);             /* :134 · capa 4 */
+  }
+
+  /* ── La luz que sigue al puntero: ayemi-luz.css:140-181 ───────────── */
+  .luz-tarjeta::before,
+  .luz-tarjeta::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+  .luz-tarjeta::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      480px circle at var(--mx, 50%) var(--my, 0%),
+      var(--ay-foco-luz),
+      transparent 60%
+    );
+  }
+  .luz-tarjeta::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      var(--ay-acento),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .luz-tarjeta:hover::before,
+  .luz-tarjeta:hover::after {
+    opacity: 1;
+  }
+
+  /* ── Capa 5 · Marco de navegador: luz-portafolio.css:39-63 ────────── */
+  .luz-marco {
+    overflow: hidden;
+    border-radius: var(--ay-radio-xl);
+    border: 1px solid var(--ay-cristal-borde-fuerte);
+    background: var(--ay-superficie);
+    box-shadow: var(--ay-elevacion-1);
+  }
+  .luz-marco-barra {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2rem;
+    padding-inline: 0.75rem;
+    background: var(--ay-superficie-elevada);
+    border-bottom: 1px solid var(--ay-cristal-borde);
+  }
+  .luz-marco-barra > span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--ay-borde-fuerte);
+  }
+  .luz-marco-barra > span:first-child {
+    background: color-mix(in oklab, var(--ay-materia) 70%, var(--ay-borde-fuerte));
+  }
+
+  /* ── Capa 6 · Barra de cristal: ayemi-luz.css:118-124 ─────────────── */
+  .luz-cristal {
+    background: var(--ay-cristal);
+    border: 1px solid var(--ay-cristal-borde);
+    box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-1);
+    -webkit-backdrop-filter: blur(var(--ay-desenfoque)) saturate(1.4);
+    backdrop-filter: blur(var(--ay-desenfoque)) saturate(1.4);
+  }
+
+  /* ── Lo de esta guía (no es de ayemi.org): la página y las casillas ── */
+  .barra {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 640px);
+    height: 56px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    padding-inline: 20px;
+    font-weight: 700;
+    z-index: 10;
+  }
+  main {
+    width: min(92vw, 640px);
+    margin: 0 auto;
+    padding: 96px 0 48px;
+  }
+  .tarjeta { padding: 12px; }
+  .captura {
+    height: 220px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #12303A, #1B2350 60%, #3A1E10);
+    color: var(--ay-texto);
+    font-family: ui-monospace, monospace;
+    font-size: 1.125rem;             /* --ay-texto-cuerpo-l */
+  }
+  .texto { padding: 16px 20px 20px; }
+  .etiqueta { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--ay-acento); text-transform: uppercase; }
+  .texto h2 { margin: 8px 0; font-size: 1.5625rem; }   /* --ay-texto-titulo-3 */
+  .texto p { margin: 0; color: var(--ay-texto-suave); }
+  .panel {
+    margin-top: 32px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: var(--ay-superficie);
+    border: 1px solid var(--ay-borde-fuerte);
+  }
+  .panel h3 { margin: 0 0 8px; font-size: 1rem; }
+  .panel label { display: block; padding: 6px 0; cursor: pointer; }
+  .panel input:focus-visible { outline: 2px solid var(--ay-acento); outline-offset: 2px; }
+  .panel code { color: var(--ay-acento); }
+  .relleno p { color: var(--ay-texto-suave); }
+
+  /* Cada casilla apagada quita su capa. */
+  body.sin-aurora .luz-aurora { display: none; }
+  body.sin-cristal .luz-tarjeta { background: none; }
+  body.sin-borde .luz-tarjeta { border-color: transparent; }
+  body.sin-sombras .luz-tarjeta { box-shadow: none; }
+  body.sin-marco .luz-marco { border-color: transparent; box-shadow: none; }
+  body.sin-marco .luz-marco-barra { display: none; }
+  body.sin-desenfoque .luz-cristal { -webkit-backdrop-filter: none; backdrop-filter: none; }
+</style>
+</head>
+<body>
+  <div class="luz-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="barra luz-cristal">Barra de cristal</header>
+
+  <main>
+    <article class="luz-tarjeta tarjeta">
+      <div class="luz-marco">
+        <div class="luz-marco-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="captura">Aquí va tu captura</div>
+      </div>
+      <div class="texto">
+        <span class="etiqueta">Proyecto demostrativo</span>
+        <h2>Una tarjeta de cristal</h2>
+        <p>Pasa el puntero por encima: la luz lo sigue. Baja la página: la barra de arriba desenfoca lo que pasa detrás.</p>
+      </div>
+    </article>
+
+    <section class="panel" aria-label="Capas">
+      <h3>Rayos X: apaga una capa</h3>
+      <label><input type="checkbox" data-capa="aurora" checked> 1 · Aurora (<code>@keyframes luz-deriva</code>)</label>
+      <label><input type="checkbox" data-capa="cristal" checked> 2 · Cristal (<code>linear-gradient</code>)</label>
+      <label><input type="checkbox" data-capa="borde" checked> 3 · Borde (<code>border: 1px</code>)</label>
+      <label><input type="checkbox" data-capa="sombras" checked> 4 · Sombras (<code>box-shadow</code>)</label>
+      <label><input type="checkbox" data-capa="marco" checked> 5 · Marco de navegador (<code>color-mix</code>)</label>
+      <label><input type="checkbox" data-capa="desenfoque" checked> 6 · Barra de cristal (<code>backdrop-filter</code>)</label>
+    </section>
+
+    <section class="relleno">
+      <p>Baja despacio y mira la barra de arriba cuando pasa sobre la tarjeta y sobre las casillas.</p>
+      <p>Apaga la casilla 6 y vuelve a bajar: sin <code>backdrop-filter</code>, lo de atrás se ve nítido.</p>
+    </section>
+  </main>
+
+  <script>
+    // Las casillas: una clase en body por cada capa apagada.
+    document.querySelectorAll('input[data-capa]').forEach((casilla) => {
+      casilla.addEventListener('change', () => {
+        document.body.classList.toggle('sin-' + casilla.dataset.capa, !casilla.checked);
+      });
+    });
+
+    // La luz que sigue al puntero: lo mismo que hace EfectosLuz.jsx:39-40 en ayemi.org.
+    document.querySelectorAll('.luz-tarjeta').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  </script>
+</body>
+</html>
