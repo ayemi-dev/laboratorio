@@ -197,3 +197,5 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 | [`w3-pinball-esp32/`](w3-pinball-esp32/) | Tu ESP32 es un pinball: botón, sensor táctil, LED y Wi-Fi | F · Microcontroladores con herramientas modernas |
 | [`w1-radio-pregunta-api/`](w1-radio-pregunta-api/) | ¿Qué es una API? La pregunta de la cabina | H · Desarrollo web |
 | [`w6-quimica-html-css-js/`](w6-quimica-html-css-js/) | La fórmula de una web: HTML, CSS y JavaScript en un experimento de química | W · Web desde cero |
+| [`w7-juego-ritmo-atajos/`](w7-juego-ritmo-atajos/) | Atajos al ritmo: seis atajos de VS Code | W · Web desde cero |
+| [`w8-premios-herramientas-gratis/`](w8-premios-herramientas-gratis/) | Y el premio es para… 5 herramientas gratis para hacer tu página web | W · Web desde cero |
