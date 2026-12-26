@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flexbox en acuarela · Laboratorio Ayemi</title>
+<style>
+/* La regla que importa: la del video. */
+.contenedor {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* El papel: tamaño, aire y color. No cambia el acomodo. */
+.papel {
+  box-sizing: border-box;
+  width: 888px;
+  max-width: 100%;
+  height: 240px;
+  padding: 24px;
+  gap: 16px;
+  border-radius: 18px;
+  background: #E6FAFE;
+  box-shadow: inset 0 0 0 2px #8AE7F8;
+}
+
+.papel.alto {
+  height: 520px;
+}
+
+.caja {
+  box-sizing: border-box;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 700 48px/1 system-ui, sans-serif;
+  color: #0E1217;
+}
+
+.caja-1 { background: #0BC5EA; }
+.caja-2 { background: #E8743A; }
+.caja-3 { background: #22C79B; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #F4F7FA;
+  color: #0E1217;
+  font: 18px/1.5 system-ui, sans-serif;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+}
+
+select {
+  font: inherit;
+  padding: 6px 8px;
+}
+
+pre {
+  background: #0E1217;
+  color: #F4F7FA;
+  padding: 16px;
+  border-radius: 12px;
+  font: 18px/1.5 ui-monospace, monospace;
+  max-width: 888px;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+</style>
+</head>
+<body>
+<h1>Flexbox en acuarela</h1>
+<p>Cambia los dos menús y mira cómo se acomodan las tres cajas.</p>
+
+<div class="controles">
+  <label>justify-content
+    <select id="justify">
+      <option value="flex-start">flex-start</option>
+      <option value="center">center</option>
+      <option value="space-between">space-between</option>
+      <option value="flex-end">flex-end</option>
+    </select>
+  </label>
+  <label>align-items
+    <select id="align">
+      <option value="flex-start">flex-start</option>
+      <option value="center">center</option>
+      <option value="flex-end">flex-end</option>
+    </select>
+  </label>
+  <label>contenedor alto
+    <input type="checkbox" id="alto">
+  </label>
+</div>
+
+<div class="contenedor papel" id="contenedor">
+  <div class="caja caja-1">1</div>
+  <div class="caja caja-2">2</div>
+  <div class="caja caja-3">3</div>
+</div>
+
+<pre id="codigo"></pre>
+
+<script>
+const contenedor = document.getElementById("contenedor");
+const justify = document.getElementById("justify");
+const align = document.getElementById("align");
+const alto = document.getElementById("alto");
+const codigo = document.getElementById("codigo");
+
+// Los menús escriben el valor en el atributo style del contenedor.
+// Al abrir la página sin parámetros no se escribe nada: manda la regla .contenedor.
+function aplicar(escribirEstilo = true) {
+  if (escribirEstilo) {
+    contenedor.style.justifyContent = justify.value;
+    contenedor.style.alignItems = align.value;
+  }
+  contenedor.classList.toggle("alto", alto.checked);
+  codigo.textContent =
+    ".contenedor {\n" +
+    "  display: flex;\n" +
+    "  justify-content: " + justify.value + ";\n" +
+    "  align-items: " + align.value + ";\n" +
+    "}";
+}
+
+// También se puede abrir con parámetros, por ejemplo:
+// acuarela.html?justify=center&align=center&alto=1
+const parametros = new URLSearchParams(location.search);
+const valido = (menu, valor) => [...menu.options].some((o) => o.value === valor);
+if (valido(justify, parametros.get("justify"))) justify.value = parametros.get("justify");
+if (valido(align, parametros.get("align"))) align.value = parametros.get("align");
+alto.checked = parametros.get("alto") === "1";
+
+justify.addEventListener("change", () => aplicar());
+align.addEventListener("change", () => aplicar());
+alto.addEventListener("change", () => aplicar());
+aplicar(parametros.has("justify") || parametros.has("align"));
+</script>
+</body>
+</html>

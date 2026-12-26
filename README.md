@@ -192,3 +192,8 @@ El hook corre [gitleaks](https://github.com/gitleaks/gitleaks), para que no se s
 | [`u5-telenovela-frontend-backend/`](u5-telenovela-frontend-backend/) | Origen cruzado: Backend respondió 200 y era CORS | W · Web desde cero |
 
 | [`u10-de-la-placa-a-la-web/`](u10-de-la-placa-a-la-web/) | Esta placa abre una p?gina: del QR en el cobre a ayemi.org | B ? PCB |
+| [`w2-acuarela-flexbox/`](w2-acuarela-flexbox/) | Flexbox en acuarela: justify-content y align-items | W · Web desde cero |
+| [`w4-metro-viaje-pagina/`](w4-metro-viaje-pagina/) | Próxima estación: tu página. El viaje de una petición web | W · Web desde cero |
+| [`w3-pinball-esp32/`](w3-pinball-esp32/) | Tu ESP32 es un pinball: botón, sensor táctil, LED y Wi-Fi | F · Microcontroladores con herramientas modernas |
+| [`w1-radio-pregunta-api/`](w1-radio-pregunta-api/) | ¿Qué es una API? La pregunta de la cabina | H · Desarrollo web |
+| [`w6-quimica-html-css-js/`](w6-quimica-html-css-js/) | La fórmula de una web: HTML, CSS y JavaScript en un experimento de química | W · Web desde cero |
